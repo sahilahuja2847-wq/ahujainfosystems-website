@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Product photos – Ahuja Infosystems (owner)</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{--navy:#0F172A;--blue:#0369A1;--sky:#38BDF8;--ok:#15803D;--bg:#F8FAFC;--mut:#475569;--line:#E2E8F0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--navy);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:12px 16px}
+header h1{font-size:18px;margin:0}header p{margin:2px 0 0;color:#CBD5E1;font-size:13px}
+.bar{display:flex;gap:8px;margin-top:10px}
+.bar input{flex:1;min-height:44px;border-radius:10px;border:0;padding:0 12px;font-size:16px}
+.bar select{min-height:44px;border-radius:10px;border:0;padding:0 8px;font-size:15px}
+.prog{height:6px;background:#1E293B;border-radius:9px;margin-top:10px;overflow:hidden}.prog i{display:block;height:100%;background:var(--sky);width:0;transition:width .4s}
+main{padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;max-width:1200px;margin:0 auto}
+.it{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.it .ph{position:relative;aspect-ratio:1;background:#fff;display:grid;place-items:center}
+.it .ph img{width:100%;height:100%;object-fit:contain}
+.it .tag{position:absolute;top:8px;left:8px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;background:#FEF3C7;color:#92400E}
+.it.done .tag{background:var(--ok);color:#fff}
+.it .bd{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.it b{font-size:14px;line-height:1.3}.it small{color:var(--mut);font-size:12.5px}
+.it label{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.it.done label{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.it.busy label{opacity:.6;pointer-events:none}
+.it input{position:absolute;left:-9999px}
+#login{max-width:360px;margin:60px auto;padding:24px;background:#fff;border-radius:16px;border:1px solid var(--line);text-align:center}
+#login input{width:100%;min-height:48px;font-size:22px;text-align:center;letter-spacing:6px;border:1px solid var(--line);border-radius:10px;margin:12px 0}
+#login button{width:100%;min-height:48px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-size:16px;font-weight:700}
+.err{color:#B91C1C;font-size:14px;min-height:20px}
+</style>
+</head>
+<body>
+<div id="login"><h1 style="font-size:20px;margin:0">Product photos</h1><p style="color:#475569;margin:6px 0 0">Owner only. Enter your PIN.</p>
+<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" aria-label="PIN" maxlength="10"><button id="go" type="button">Open</button><p class="err" id="lerr" role="alert"></p></div>
+<div id="app" hidden>
+<header><h1>Product photos</h1><p>Tap <b>Add photo</b> on a product, take a photo or pick one. It goes live on the website at once.</p>
+<div class="bar"><input id="q" type="search" placeholder="Search product…" aria-label="Search product"><select id="f" aria-label="Show"><option value="all">All</option><option value="todo">Missing photo</option><option value="done">Done</option></select></div>
+<div class="prog" aria-hidden="true"><i id="pg"></i></div><p id="cnt" style="margin:6px 0 0;font-size:13px;color:#CBD5E1"></p></header>
+<main id="list"></main></div>
+<script>
+(function(){
+var PIN='',P=[],M={};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+function api(fd){fd.append('pin',PIN);return fetch('/api/photo.php',{method:'POST',body:fd}).then(function(r){return r.json()})}
+document.getElementById('go').onclick=login;document.getElementById('pin').onkeydown=function(e){if(e.key==='Enter')login()};
+try{PIN=sessionStorage.getItem('ahuja_pin')||''}catch(e){}if(PIN)login(true);
+function login(auto){if(!auto)PIN=document.getElementById('pin').value.trim();var fd=new FormData();fd.append('action','check');
+ api(fd).then(function(j){if(!j.ok)throw 0;try{sessionStorage.setItem('ahuja_pin',PIN)}catch(e){}start()}).catch(function(){document.getElementById('lerr').textContent=auto?'':'Wrong PIN. Try again.'})}
+function start(){document.getElementById('login').hidden=true;document.getElementById('app').hidden=false;
+ Promise.all([fetch('/assets/catalog.json').then(function(r){return r.json()}),fetch('/assets/products/index.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return{}})])
+ .then(function(a){P=a[0].products;M=a[1]||{};draw()})}
+function draw(){var q=document.getElementById('q').value.toLowerCase(),f=document.getElementById('f').value;
+ var L=P.filter(function(p){var d=!!M[p.id];return(!q||(p.name+' '+(p.model||'')).toLowerCase().indexOf(q)>-1)&&(f==='all'||(f==='done')===d)});
+ document.getElementById('list').innerHTML=L.map(function(p){var d=M[p.id];
+  return '<div class="it'+(d?' done':'')+'" data-id="'+p.id+'"><div class="ph"><img src="'+(d?'/assets/products/'+p.id+'.jpg?v='+d:esc(p.img))+'" alt="" loading="lazy"><span class="tag">'+(d?'✓ Real photo':'Needs photo')+'</span></div>'+
+  '<div class="bd"><b>'+esc(p.name)+'</b><small>'+esc(p.model||p.catName)+'</small><label>'+(d?'Change photo':'Add photo')+'<input type="file" accept="image/*"></label></div></div>'}).join('')||'<p>No products match.</p>';
+ var n=Object.keys(M).length;document.getElementById('pg').style.width=(n/P.length*100)+'%';document.getElementById('cnt').textContent=n+' of '+P.length+' products have real photos';}
+document.getElementById('q').oninput=draw;document.getElementById('f').onchange=draw;
+document.getElementById('list').addEventListener('change',function(e){var inp=e.target;if(!inp.files||!inp.files[0])return;var card=inp.closest('.it'),id=card.dataset.id;
+ card.classList.add('busy');card.querySelector('label').firstChild.textContent='Uploading…';
+ var fd=new FormData();fd.append('id',id);fd.append('photo',inp.files[0]);
+ api(fd).then(function(j){if(!j.ok)throw new Error(j.err||'Failed');M[id]=Date.now()/1000|0;draw()})
+ .catch(function(err){card.classList.remove('busy');card.querySelector('label').firstChild.textContent='Try again';alert(err.message||'Upload failed. Check internet and try again.')});});
+})();
+</script>
+</body>
+</html>

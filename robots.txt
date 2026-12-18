@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ahujainfosystems.in/sitemap.xml
+Disallow: /photo-upload/
+Disallow: /api/
