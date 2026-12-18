@@ -63,18 +63,21 @@ Fill lead fields only with what the customer actually said in this chat. hot=tru
 TXT;
 
 $body = json_encode(['systemInstruction' => ['parts' => [['text' => $sys]]], 'contents' => $contents,
-  'generationConfig' => ['temperature' => 0.5, 'responseMimeType' => 'application/json', 'maxOutputTokens' => 900, 'thinkingConfig' => ['thinkingBudget' => 0]]]);
+  'generationConfig' => ['temperature' => 0.5, 'responseMimeType' => 'application/json', 'maxOutputTokens' => 900]]);
 $out = null;
-foreach (['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-2.5-flash'] as $model) {
+foreach (['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-flash-latest'] as $model) {
   $ch = curl_init("https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent");
-  curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $body, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20,
+  curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $body, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 14,
     CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'x-goog-api-key: ' . RIYA_KEY]]);
   $r = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
   if ($code === 200) {
     $j = json_decode($r, true); $t = '';
     foreach (($j['candidates'][0]['content']['parts'] ?? []) as $p) $t .= $p['text'] ?? '';
-    $t = substr($t, strpos($t, '{') ?: 0); $t = substr($t, 0, strrpos($t, '}') + 1);
-    $out = json_decode($t, true); if ($out && !empty($out['reply'])) break;
+    $raw = trim($t);
+    $t = substr($raw, strpos($raw, '{') ?: 0); $t = substr($t, 0, strrpos($t, '}') + 1);
+    $out = json_decode($t, true);
+    if ((!$out || empty($out['reply'])) && $raw !== '' && $raw[0] !== '{') $out = ['reply' => $raw]; // model answered in plain text
+    if ($out && !empty($out['reply'])) break;
   }
   @file_put_contents($D . '/errors.log', date('c') . " $model $code " . substr((string)$r, 0, 200) . "\n", FILE_APPEND);
 }
