@@ -13,7 +13,7 @@
   }
   var feed = document.getElementById("blogfeed");
   var all = Promise.all([fetch("/assets/blog-index.json").then(function (r) { return r.json(); }).catch(function () { return []; }),
-                         post({ action: "blog_list" })]).then(function (r) {
+                         fetch("/api/blog.php?list=1").then(function (r) { return r.json(); }).catch(function () { return null; })]).then(function (r) {
     var st = r[0] || [], dr = (r[1] && r[1].ok && r[1].posts) || [];
     var have = {}; st.forEach(function (p) { have[p.slug] = 1; });
     dr = dr.filter(function (p) { return p.slug && !have[p.slug]; }).map(function (p) { p.drive = true; return p; });

@@ -16,19 +16,26 @@ function gs($payload, $key, $ttl) {
   return is_file($f) ? json_decode(file_get_contents($f), true) : null; // stale copy if Google is slow
 }
 $e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
+/* posts stored on this server (content/blog/*.json) come first; Drive posts via Apps Script are added after */
+function localPosts() { $L = [];
+  foreach (glob(__DIR__ . '/../content/blog/*.json') ?: [] as $f) { $p = json_decode(file_get_contents($f), true);
+    if ($p && !empty($p['slug']) && ($p['status'] ?? '') !== 'draft' && ($p['date'] ?? '') <= date('Y-m-d')) $L[$p['slug']] = $p; }
+  return $L; }
+function allList() { $L = []; foreach (localPosts() as $p) $L[$p['slug']] = ['slug' => $p['slug'], 'title' => $p['title'], 'desc' => $p['desc'] ?? '', 'date' => $p['date'] ?? '', 'cat' => $p['cat'] ?? 'Guides', 'cover' => $p['cover'] ?? ''];
+  $j = gs(['action' => 'blog_list'], 'list', 3600); foreach (($j['posts'] ?? []) as $p) if (!isset($L[$p['slug']])) $L[$p['slug']] = $p;
+  $L = array_values($L); usort($L, fn($a, $b) => strcmp($b['date'], $a['date'])); return $L; }
 
 if (isset($_GET['sitemap'])) {
   header('Content-Type: application/xml; charset=utf-8');
-  $j = gs(['action' => 'blog_list'], 'list', 3600);
   echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
-  foreach (($j['posts'] ?? []) as $p) echo '  <url><loc>' . SITE . '/blog/p/' . $e($p['slug']) . '/</loc><lastmod>' . $e($p['date']) . "</lastmod></url>\n";
+  foreach (allList() as $p) echo '  <url><loc>' . SITE . '/blog/p/' . $e($p['slug']) . '/</loc><lastmod>' . $e($p['date']) . "</lastmod></url>\n";
   echo "</urlset>\n"; exit;
 }
-if (isset($_GET['list'])) { header('Content-Type: application/json'); $j = gs(['action' => 'blog_list'], 'list', 900); echo json_encode(['ok' => true, 'posts' => $j['posts'] ?? []]); exit; }
+if (isset($_GET['list'])) { header('Content-Type: application/json'); echo json_encode(['ok' => true, 'posts' => allList()]); exit; }
 
 $slug = preg_replace('/[^a-z0-9-]/', '', strtolower((string)($_GET['s'] ?? '')));
-$j = $slug ? gs(['action' => 'blog_get', 'slug' => $slug], 'p_' . $slug, 3600) : null;
-$p = $j['post'] ?? null;
+$loc = localPosts(); $p = $loc[$slug] ?? null;
+if (!$p && $slug) { $j = gs(['action' => 'blog_get', 'slug' => $slug], 'p_' . $slug, 3600); $p = $j['post'] ?? null; }
 if (!$p) { http_response_code(404); header('Location: /blog/', true, 302); exit; }
 
 $url = SITE . "/blog/p/$slug/";
