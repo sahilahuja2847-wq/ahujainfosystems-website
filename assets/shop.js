@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var API = "https://script.google.com/macros/s/AKfycbzomxgjr9Tj5J8AAo2hURJBYnqTki9I2lNboL8bhfSd5Lm9APwIbt-MltEUlccOEJD8/exec";
-  var WA = "917010000793";
+  var WA = "";
   var KEY = "ahuja_cart_v1", CFGKEY = "ahuja_site_cfg_v1";
   var CAT = null, CFG = null, catP = null;
   var inr = function (n) { return "₹" + Math.round(n).toLocaleString("en-IN"); };
@@ -67,7 +67,7 @@
       }).join("");
       foot.innerHTML = '<div class="ctot"><span>Total (incl. GST)</span><b>' + inr(total()) + '</b></div><p class="cnote">' + esc(CAT.note) + '</p>' +
         '<button type="button" class="btn" style="width:100%" data-checkout>Checkout & pay online</button>' +
-        '<a class="btn wa" style="width:100%;margin-top:8px" target="_blank" rel="noopener" href="' + waLink() + '">Order on WhatsApp</a>';
+        '<a class="btn wa" style="width:100%;margin-top:8px" href="' + waLink() + '">Order in chat</a>';
     });
   }
   drawer.addEventListener("click", function (e) {
@@ -78,7 +78,7 @@
   });
   function waLink(extra) {
     var t = "Hi Ahuja Infosystems, I want to order:\n" + (CAT ? lines().map(function (l) { return "• " + l.q + " × " + l.p.name + " = " + inr(l.p.price * l.q); }).join("\n") + "\nTotal " + inr(total()) : "") + (extra || "");
-    return "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
+    return "#chat?text=" + encodeURIComponent(t);
   }
 
   /* ---------- checkout ---------- */
@@ -91,7 +91,7 @@
     '<div class="c2"><label>City *<input name="city" required maxlength="40" autocomplete="address-level2"></label><label>PIN code *<input name="pin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="postal-code"></label></div>' +
     '<label>GSTIN (for business invoice)<input name="gst" maxlength="15" style="text-transform:uppercase"></label>' +
     '<label>Note<input name="note" maxlength="200" placeholder="Installation needed? Preferred delivery time?"></label>' +
-    '<div class="ctot"><span>Pay now</span><b data-sum></b></div><p class="cnote">Prepaid orders only. Secure payment by Razorpay (UPI, cards, net-banking). Delivery / installation charges, if any, are confirmed on WhatsApp before dispatch.</p>' +
+    '<div class="ctot"><span>Pay now</span><b data-sum></b></div><p class="cnote">Prepaid orders only. Secure payment by Razorpay (UPI, cards, net-banking). Delivery / installation charges, if any, are confirmed with you before dispatch.</p>' +
     '<button class="btn" style="width:100%" data-pay>Pay securely with Razorpay</button><p class="cmsg" role="status"></p></form>';
   document.body.appendChild(modal);
   var form = modal.querySelector("form");
@@ -114,9 +114,9 @@
       .then(function (j) {
         if (j && j.ok && j.url) { msg.textContent = "Order " + j.orderNo + " saved. Opening Razorpay…"; cart = {}; save(); location.href = j.url; return; }
         var no = j && j.orderNo ? "\nOrder no. " + j.orderNo : "";
-        msg.innerHTML = 'Online payment is not available right now. <a target="_blank" rel="noopener" href="' + waLink(no + "\nName: " + c.name + "\nCity: " + c.city + " " + c.pin) + '">Send this order on WhatsApp →</a>';
+        msg.innerHTML = 'Online payment is not available right now. <a href="' + waLink(no + "\nName: " + c.name + "\nCity: " + c.city + " " + c.pin) + '">Send this order to Riya →</a>';
       })
-      .catch(function () { msg.innerHTML = 'Could not reach the payment server. <a target="_blank" rel="noopener" href="' + waLink() + '">Order on WhatsApp →</a>'; })
+      .catch(function () { msg.innerHTML = 'Could not reach the payment server. <a href="' + waLink() + '">Order through Riya →</a>'; })
       .then(function () { b.disabled = false; b.textContent = "Pay securely with Razorpay"; });
   });
 
@@ -152,7 +152,7 @@
       var c = location.hash.slice(1), t = (q.value || "").toLowerCase();
       chips.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.c === c); });
       var L = CAT.products.filter(function (p) { return !p.hidden && (!c || p.cat === c) && (!t || (p.name + " " + p.model + " " + p.note + " " + p.catName).toLowerCase().indexOf(t) >= 0); });
-      grid.innerHTML = L.length ? L.map(card).join("") : '<p class="cempty">No products match. <a href="https://wa.me/' + WA + '">Ask us on WhatsApp →</a></p>';
+      grid.innerHTML = L.length ? L.map(card).join("") : '<p class="cempty">No products match. <a href="#chat">Ask Riya in chat →</a></p>';
       shop.querySelector("[data-n]").textContent = L.length + " products";
     }
     chips.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; history.replaceState(null, "", b.dataset.c ? "#" + b.dataset.c : location.pathname); draw(); });

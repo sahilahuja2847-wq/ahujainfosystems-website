@@ -3,3 +3,8 @@ Thumbs.db
 *.bak
 *.tmp
 node_modules/
+
+# Riya secrets and chat logs (server only)
+api/.riya-config.php
+api/data/*
+!api/data/.htaccess

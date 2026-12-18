@@ -12,8 +12,7 @@ document.querySelectorAll('.kform').forEach(function(f){f.addEventListener('subm
  var miss=['name','biz','city','phone'].filter(function(n){var el=f.elements[n];el.classList.toggle('bad',!el.value.trim());return !el.value.trim()});
  if(miss.length){f.elements[miss[0]].focus();return}
  var t='Hi Ahuja Infosystems, '+f.dataset.title+'\nProduct: '+g('app')+'\nName: '+g('name')+'\nBusiness: '+g('biz')+'\nCity: '+g('city')+'\nWhatsApp: '+g('phone');
- var u='https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(t);
- f.querySelector('.kdone').innerHTML='Opening WhatsApp. If it did not open, <a href="'+u+'" target="_blank" rel="noopener">tap here</a>.';
- window.open(u,'_blank','noopener');
+ f.querySelector('.kdone').textContent='Sent to Riya, our assistant. She will confirm the details in the chat.';
+ if(window.openRiya)window.openRiya(t);
 });});
 })();

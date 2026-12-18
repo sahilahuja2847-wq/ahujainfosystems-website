@@ -1,0 +1,33 @@
+/* Riya chat */
+.fwa{display:none!important}
+.ry-btn{position:fixed;right:18px;bottom:18px;z-index:1000;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 8px;border:0;border-radius:999px;background:#0369A1;color:#fff;font:700 15px Inter,sans-serif;cursor:pointer;box-shadow:0 12px 30px rgba(3,105,161,.45),0 0 0 1px rgba(56,189,248,.4);transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.ry-btn:hover{transform:translateY(-2px)}.ry-btn:active{transform:scale(.97)}
+.ry-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#38BDF8,#0369A1);display:grid;place-items:center;font:800 17px "Space Grotesk",Inter;position:relative;flex:none}
+.ry-av::after{content:"";position:absolute;right:0;bottom:1px;width:11px;height:11px;border-radius:50%;background:#22C55E;border:2px solid #0369A1}
+.ry-btn .ry-lbl small{display:block;font-weight:500;font-size:11.5px;opacity:.85}
+.ry-panel{position:fixed;right:18px;bottom:86px;z-index:1001;width:min(380px,calc(100vw - 24px));height:min(600px,calc(100vh - 110px));display:flex;flex-direction:column;background:#0B1222;border:1px solid rgba(56,189,248,.35);border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);opacity:0;transform:translateY(16px) scale(.98);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.16,1,.3,1);font-family:Inter,sans-serif}
+.ry-panel.on{opacity:1;transform:none;pointer-events:auto}
+.ry-hd{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0F172A;border-bottom:1px solid #1E293B}
+.ry-hd .ry-av{width:38px;height:38px;font-size:16px}.ry-hd .ry-av::after{border-color:#0F172A}
+.ry-hd b{display:block;color:#fff;font-size:15px}.ry-hd small{color:#86EFAC;font-size:12px}
+.ry-x{margin-left:auto;width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:#CBD5E1;font-size:22px;cursor:pointer}
+.ry-x:hover{background:#1E293B}
+.ry-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.ry-m{max-width:85%;padding:9px 12px;border-radius:14px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word;animation:rym .3s cubic-bezier(.16,1,.3,1)}
+.ry-m.r{background:#1E293B;color:#E2E8F0;border-bottom-left-radius:4px}
+.ry-m.u{background:#0369A1;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.ry-m a{color:#7DD3FC}
+@keyframes rym{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ry-typing{display:inline-flex;gap:4px;padding:12px 14px}.ry-typing i{width:7px;height:7px;border-radius:50%;background:#94A3B8;animation:ryd 1s infinite}.ry-typing i:nth-child(2){animation-delay:.15s}.ry-typing i:nth-child(3){animation-delay:.3s}
+@keyframes ryd{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.ry-chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}
+.ry-chips button{border:1px solid #334155;background:transparent;color:#BAE6FD;border-radius:999px;padding:8px 12px;font:600 13px Inter,sans-serif;cursor:pointer;min-height:36px}
+.ry-chips button:hover{border-color:#38BDF8}
+.ry-f{display:flex;gap:8px;padding:10px;border-top:1px solid #1E293B;background:#0F172A}
+.ry-f textarea{flex:1;resize:none;height:44px;max-height:110px;padding:11px 12px;border-radius:12px;border:1px solid #334155;background:#020617;color:#F1F5F9;font:15px Inter,sans-serif}
+.ry-f textarea:focus{outline:2px solid #38BDF8;outline-offset:0}
+.ry-f button{width:46px;height:44px;border:0;border-radius:12px;background:#0369A1;color:#fff;cursor:pointer;display:grid;place-items:center}
+.ry-f button:disabled{opacity:.5}
+.ry-ft{font-size:11px;color:#64748B;text-align:center;padding:0 10px 8px;background:#0F172A}
+@media(max-width:520px){.ry-panel{right:8px;left:8px;width:auto;bottom:80px;height:calc(100vh - 100px)}.ry-btn .ry-lbl small{display:none}}
+@media(prefers-reduced-motion:reduce){.ry-panel,.ry-m{transition:none;animation:none}}

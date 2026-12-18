@@ -98,7 +98,7 @@ h2{font-size:15px;margin:20px 0 10px;color:#cbd5e1}.cams{display:grid;grid-templ
 <!-- ============ LANDING ============ -->
 <div id="landing" class="land">
   <div class="hdr"><a href="/" style="display:flex;gap:12px;align-items:center"><img src="/assets/logo.svg" alt="" width="38" height="38"><div><b>NightWatch AI</b><small>by Ahuja Infosystems · Pan India</small></div></a><span class="sp"></span>
-    <a class="btn wa sm" id="waTop" target="_blank" rel="noopener"><span data-i="chat"></span>WhatsApp us</a></div>
+    <a class="btn wa sm" id="waTop"><span data-i="chat"></span>Chat with us</a></div>
   <div class="hero">
     <div class="pill"><i></i> Works with your existing CCTV — any brand</div>
     <h1>Turn your cameras into an <span>AI guard</span><br>that never sleeps</h1>
@@ -152,7 +152,7 @@ h2{font-size:15px;margin:20px 0 10px;color:#cbd5e1}.cams{display:grid;grid-templ
 <script>
 /* ======================= CONFIG (edit here) ======================= */
 const CFG = {
-  whatsapp: "917010000793",   // Ahuja Infosystems WhatsApp (messages)
+  whatsapp: "",   // Ahuja Infosystems WhatsApp (messages)
   // Ahuja's own API = the Google Apps Script behind the quote tool (Gemini AI + "Ahuja Leads" sheet).
   api: "https://script.google.com/macros/s/AKfycbzomxgjr9Tj5J8AAo2hURJBYnqTki9I2lNboL8bhfSd5Lm9APwIbt-MltEUlccOEJD8/exec",
   brainUrl: "brain.md"        // only used for the preview inside Claude; the live brain is "nightwatch-brain.md" in Google Drive
@@ -183,7 +183,7 @@ const I = {
 const ic=(n,s=18)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[n]||I.shield}</svg>`;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=ic(el.dataset.i,el.classList.contains('logo')?19:16)+el.innerHTML);
-const wa=(t)=>`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t)}`;
+const wa=(t)=>`#chat?text=${encodeURIComponent(t)}`;
 document.getElementById('waTop').href=wa("Hi Sahil, I want to know about NightWatch AI.");
 
 /* ======================= PRODUCTS ======================= */

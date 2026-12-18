@@ -184,7 +184,7 @@ footer .g{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}footer h4{fo
 
 <footer><div class="in g">
  <div><div class="brand" style="font-size:22px">RAJ MAHAL</div><p style="margin-top:10px">Royal Wedding Banquet &amp; Luxury Lawns. Weddings · Receptions · Sangeet · Mehendi · Haldi · Corporate galas.</p>
-  <p style="margin-top:14px;font-size:12px">Concept website designed by <a href="https://ahujainfosystems.in/">Ahuja Infosystems</a>, Sonipat — +91-9982806454. Estimates use sample rates for demonstration.</p></div>
+  <p style="margin-top:14px;font-size:12px">Concept website designed by <a href="https://ahujainfosystems.in/">Ahuja Infosystems</a>, Sonipat — chat with Riya. Estimates use sample rates for demonstration.</p></div>
  <div><h4>Explore</h4><p><a href="#venues">Venues</a><br><a href="#estimate">Package estimator</a><br><a href="#journal">Planning guides</a></p></div>
  <div><h4>Photo credits</h4><p id="credits" style="font-size:12px"></p></div>
 </div></footer>
@@ -296,7 +296,7 @@ $("#send").onclick = async () => {
  try {
   const r = await fetch(API, { method: "POST", body: JSON.stringify({ action: "rm_lead", name: $("#nm").value, phone: ph, date: $("#dt").value, event: $("#ev").value, guests: EST.g, venue: EST.v, menu: EST.m, decor: EST.d, addons: EST.ad.join(", "), estimate: Math.round(EST.total), msg: $("#ms").value }) });
   const j = await r.json(); if (!j.ok) throw 0; $("#ok").style.display = "block";
- } catch (e) { $("#ok").textContent = "Couldn't send right now — please call +91-9982806454."; $("#ok").style.display = "block"; }
+ } catch (e) { $("#ok").textContent = "Couldn't send right now — please call chat with Riya."; $("#ok").style.display = "block"; }
  $("#send").disabled = false;
 };
 
@@ -309,7 +309,7 @@ $("#cf").onsubmit = async e => {
  add("…", "b"); const wait = $("#msgs").lastChild;
  try {
   const r = await fetch(API, { method: "POST", body: JSON.stringify({ action: "rm_ask", sid, history: H, context: "Visitor on RAJ MAHAL website. Current estimator: " + JSON.stringify({ guests: EST.g, venue: EST.v, menu: EST.m, decor: EST.d }) }) });
-  const j = await r.json(); let a = "Sorry, I'm busy right now — please call +91-9982806454.";
+  const j = await r.json(); let a = "Sorry, I'm busy right now — please call chat with Riya.";
   if (j.ok) { try { a = JSON.parse(j.text).reply || a; } catch (x) { a = j.text; } }
   wait.textContent = a; H.push({ role: "assistant", content: a });
  } catch (x) { wait.textContent = "Connection problem — please try again."; }

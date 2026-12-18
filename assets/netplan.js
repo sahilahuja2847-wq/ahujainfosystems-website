@@ -26,7 +26,7 @@
     o.innerHTML='<div class="npr"><div><b>'+aps+'</b><span>'+apName+' access points</span></div><div><b>'+sw+'</b><span>16-port PoE smart switches</span></div><div><b>1</b><span>Omada '+ctl+' controller</span></div>'+(cams?'<div><b>'+cams+'</b><span>PoE ports for cameras</span></div>':'')+'</div>'+
       '<ul class="ticks">'+notes.map(function(n){return "<li>"+n+"</li>";}).join("")+'</ul>'+
       '<p class="npe">Estimated equipment budget: <b>'+rs(est*0.9)+' – '+rs(est*1.15)+'</b> <small>incl. GST · APs, switches & controller</small></p>'+
-      '<div class="hbtn"><a class="btn" href="/quote/">Get exact itemised quote</a><a class="btn wa" href="https://wa.me/917010000793?text='+encodeURIComponent("Hi Ahuja Infosystems, network planner result: "+aps+" APs, "+sw+" PoE switches, "+ctl+", gateway "+gw+". Please send final quotation.")+'">Send to WhatsApp</a></div>';
+      '<div class="hbtn"><a class="btn" href="/quote/">Get exact itemised quote</a><a class="btn wa" href="#chat?text='+encodeURIComponent("Hi Ahuja Infosystems, network planner result: "+aps+" APs, "+sw+" PoE switches, "+ctl+", gateway "+gw+". Please send final quotation.")+'">Send to Riya for a quote</a></div>';
   }
   document.getElementById("np_go").addEventListener("click",run); run();
 })();

@@ -1,6 +1,6 @@
 /* Today's 10 deals: picked from the AI quote maker catalogue, new set every day at midnight IST */
 (function(){
-var WA='917010000793',OFF=0.06,grid=document.getElementById('ddGrid');
+var OFF=0.06,grid=document.getElementById('ddGrid');
 function istNow(){var d=new Date();return new Date(d.getTime()+d.getTimezoneOffset()*60000+330*60000)}
 function key(d){return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
 function rng(seed){return function(){seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296}}
@@ -14,11 +14,11 @@ fetch('/assets/catalog.json').then(function(r){return r.json()}).then(function(c
   var rest=P.filter(function(p){return pick.indexOf(p)<0}).sort(function(){return r()-.5});
   pick=pick.concat(rest).slice(0,10);
   grid.innerHTML=pick.map(function(p,i){
-    var deal=p.price*(1-OFF),t='Hi Ahuja Infosystems, I want today’s deal:\n'+p.name+(p.model?' ('+p.model+')':'')+'\nDeal price '+inr(deal)+' incl. GST\nQty: 1\nMy city: ';
+    var deal=p.price*(1-OFF),t='Hi Ahuja Infosystems, I want today’s deal:\n'+p.name+(p.model?' ('+p.model+')':'')+'\nDeal price '+inr(deal)+' incl. GST\nQty: 1';
     return '<article class="dd"><div class="im"><img src="'+esc(p.img).replace('-sm.webp','.webp')+'" alt="'+esc(p.name)+'" loading="lazy" width="600" height="600"><span class="off">6% OFF</span><span class="no">#'+(i+1)+'</span></div>'+
     '<div class="bd"><h3>'+esc(p.name)+'</h3><p class="md">'+esc([p.model,p.note].filter(Boolean).join(' · '))+'</p>'+
     '<div class="pr"><b>'+inr(deal)+'</b><s>'+inr(p.price)+'</s></div><span class="sv">You save '+inr(p.price-deal)+'</span></div>'+
-    '<div class="act"><a class="btn" href="https://wa.me/'+WA+'?text='+encodeURIComponent(t)+'" target="_blank" rel="noopener">Buy on WhatsApp</a><a class="btn ghost" href="/shop/p/'+esc(p.id)+'/">Details</a></div></article>';
+    '<div class="act"><a class="btn" href="#chat" data-riya="'+esc(t)+'">Buy now</a><a class="btn ghost" href="/shop/p/'+esc(p.id)+'/">Details</a></div></article>';
   }).join('');
   grid.setAttribute('aria-busy','false');
   document.getElementById('ddD').textContent=now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
