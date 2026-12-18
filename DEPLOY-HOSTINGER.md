@@ -1,12 +1,12 @@
 # Putting the website on Hostinger
 
 ## First upload (zip, 5 minutes)
-1. hPanel → Websites → ahujainfosystems.com → **File Manager** → open `public_html`.
+1. hPanel → Websites → ahujainfosystems.in → **File Manager** → open `public_html`.
 2. Delete the old site files (keep nothing except folders Hostinger made, like `.well-known`).
 3. Upload `ahujainfosystems-website-v4.2.zip` → right-click → **Extract** into `public_html`.
    Make sure `index.html` sits directly in `public_html`, not inside a sub-folder.
 4. Hidden files must be there: `public_html/.htaccess` and `public_html/_setup/.htaccess`.
-5. hPanel → **Cache Manager** → Purge all. Open https://ahujainfosystems.com/attendance/ to check.
+5. hPanel → **Cache Manager** → Purge all. Open https://ahujainfosystems.in/attendance/ to check.
 
 ## Easy updates with GitHub (one-time setup, then automatic)
 Create a **private** repo on GitHub named `ahujainfosystems-website` (empty, no README), then push this folder to it

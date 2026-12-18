@@ -1,4 +1,4 @@
-# ahujainfosystems.com — website (v4.2, 18 Dec 2026)
+# ahujainfosystems.in — website (v4.2, 18 Dec 2026)
 
 Static website for Ahuja Infosystems, Sonipat. Plain HTML/CSS/JS, no build step, no database. Runs on Hostinger (Apache).
 

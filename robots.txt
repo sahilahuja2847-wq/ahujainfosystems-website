@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ahujainfosystems.com/sitemap.xml
+Sitemap: https://ahujainfosystems.in/sitemap.xml

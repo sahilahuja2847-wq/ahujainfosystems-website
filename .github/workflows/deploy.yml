@@ -1,6 +1,6 @@
 # Uploads the website to Hostinger every time something is pushed to the main branch.
 # One-time setup: GitHub repo → Settings → Secrets and variables → Actions → New repository secret:
-#   FTP_SERVER    = your Hostinger FTP hostname (hPanel → Files → FTP Accounts), e.g. ftp.ahujainfosystems.com
+#   FTP_SERVER    = your Hostinger FTP hostname (hPanel → Files → FTP Accounts), e.g. ftp.ahujainfosystems.in
 #   FTP_USERNAME  = the FTP username shown there
 #   FTP_PASSWORD  = the FTP password
 # Skip this file if you use Hostinger's own Git deployment instead (see DEPLOY-HOSTINGER.md, option A).

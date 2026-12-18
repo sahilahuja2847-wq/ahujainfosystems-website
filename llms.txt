@@ -11,25 +11,25 @@
 Corporates, factories and industrial units, warehouses, schools/colleges/campuses, hospitals, hotels/hostels/PGs, construction sites, retail, government & PSU, and homes. Large IP CCTV projects (100–200 cameras), HSPCB/CAQM pollution-board CCTV compliance, campus WiFi (TP-Link Omada), access control, AMC. Rated 5.0 on Google (130 reviews). Since 2019, 400+ clients.
 
 ## Key pages
-- [Corporate & industrial security](https://ahujainfosystems.com/corporate-industrial/)
-- [Wholesale price list (incl. GST, updated 01 Dec 2026)](https://ahujainfosystems.com/price-list/): CP Plus 2MP IP camera ₹3,523, 4MP ₹4,174, NVRs, hard disks, PoE, WiFi, door phones
-- [Online shop with cart & Razorpay checkout](https://ahujainfosystems.com/shop/): 77 products, each with its own page and price incl. GST
-- [About the instant quote tool](https://ahujainfosystems.com/quote-tool/)
-- [Instant quote tool](https://ahujainfosystems.com/quote/): complete itemised CCTV/WiFi/door-phone/UPS quotation in one minute
-- [CCTV cameras & installation](https://ahujainfosystems.com/cctv-cameras/)
-- [WiFi & networking products (TP-Link Omada)](https://ahujainfosystems.com/networking-wifi/)
-- [Enterprise WiFi & network solutions: Omada firewall/gateway, controller, JetStream smart switches, VLAN, VPN, PA systems](https://ahujainfosystems.com/wifi-solutions/)
-- [Industrial & corporate networking: factory WiFi, multi-WAN failover, branch VPN, PA paging, NightWatch AI](https://ahujainfosystems.com/industrial-network-solutions/)
-- [Hostel, PG & college WiFi: student login portal, speed limits, content filtering, night schedules, campus PA & bells](https://ahujainfosystems.com/hostel-college-wifi/)
-- [Video door phones & smart locks (Hawkvision)](https://ahujainfosystems.com/video-door-phones-smart-locks/)
-- [Interactive panels for schools](https://ahujainfosystems.com/interactive-panels/)
-- [Laptops & PCs](https://ahujainfosystems.com/laptops-computers/) · [Tally/Busy/Vyapar](https://ahujainfosystems.com/software/) · [CCTV AMC](https://ahujainfosystems.com/amc-services/)
-- [NightWatch AI – AI CCTV monitoring for hostels, warehouses & industries, with live personalised demo](https://ahujainfosystems.com/nightwatch/): hostel curfew/late entry & visitors; warehouse truck number-plate gate register, dock loading count vs slip; industry idle-staff, guard post, patrol rounds, face attendance; night intruder alerts on WhatsApp/call; head office / admin / site logins
-- [AI tools: Riya AI quote assistant, ready CCTV packages, NightWatch AI night monitoring](https://ahujainfosystems.com/ai-tools/)
-- [Daily deals (Amazon/Flipkart picks)](https://ahujainfosystems.com/deals/) · [Daily news & tech updates](https://ahujainfosystems.com/daily/)
-- [AI apps for business on WhatsApp](https://ahujainfosystems.com/ai-solutions/): LeadCatcher (auto-reply to enquiries, ₹2,999/month), PayChase (payment reminders, ₹1,999), ReviewBoost (Google reviews, ₹1,499), QuoteGenie (instant branded quotations, ₹2,499), DailyBrief (9 PM owner report, ₹1,499), ContentPilot (weekly reel scripts and captions, ₹1,999); 7-day free trial, prices excl. GST
-- [Staff attendance app](https://ahujainfosystems.com/attendance/): field staff check in with a bike-meter photo read automatically, GPS, site name, hours, KMs, advances and salary in the owner's Google Sheet; works offline; ₹999/month + ₹99 per staff
-- [Contact](https://ahujainfosystems.com/contact/)
+- [Corporate & industrial security](https://ahujainfosystems.in/corporate-industrial/)
+- [Wholesale price list (incl. GST, updated 01 Dec 2026)](https://ahujainfosystems.in/price-list/): CP Plus 2MP IP camera ₹3,523, 4MP ₹4,174, NVRs, hard disks, PoE, WiFi, door phones
+- [Online shop with cart & Razorpay checkout](https://ahujainfosystems.in/shop/): 77 products, each with its own page and price incl. GST
+- [About the instant quote tool](https://ahujainfosystems.in/quote-tool/)
+- [Instant quote tool](https://ahujainfosystems.in/quote/): complete itemised CCTV/WiFi/door-phone/UPS quotation in one minute
+- [CCTV cameras & installation](https://ahujainfosystems.in/cctv-cameras/)
+- [WiFi & networking products (TP-Link Omada)](https://ahujainfosystems.in/networking-wifi/)
+- [Enterprise WiFi & network solutions: Omada firewall/gateway, controller, JetStream smart switches, VLAN, VPN, PA systems](https://ahujainfosystems.in/wifi-solutions/)
+- [Industrial & corporate networking: factory WiFi, multi-WAN failover, branch VPN, PA paging, NightWatch AI](https://ahujainfosystems.in/industrial-network-solutions/)
+- [Hostel, PG & college WiFi: student login portal, speed limits, content filtering, night schedules, campus PA & bells](https://ahujainfosystems.in/hostel-college-wifi/)
+- [Video door phones & smart locks (Hawkvision)](https://ahujainfosystems.in/video-door-phones-smart-locks/)
+- [Interactive panels for schools](https://ahujainfosystems.in/interactive-panels/)
+- [Laptops & PCs](https://ahujainfosystems.in/laptops-computers/) · [Tally/Busy/Vyapar](https://ahujainfosystems.in/software/) · [CCTV AMC](https://ahujainfosystems.in/amc-services/)
+- [NightWatch AI – AI CCTV monitoring for hostels, warehouses & industries, with live personalised demo](https://ahujainfosystems.in/nightwatch/): hostel curfew/late entry & visitors; warehouse truck number-plate gate register, dock loading count vs slip; industry idle-staff, guard post, patrol rounds, face attendance; night intruder alerts on WhatsApp/call; head office / admin / site logins
+- [AI tools: Riya AI quote assistant, ready CCTV packages, NightWatch AI night monitoring](https://ahujainfosystems.in/ai-tools/)
+- [Daily deals (Amazon/Flipkart picks)](https://ahujainfosystems.in/deals/) · [Daily news & tech updates](https://ahujainfosystems.in/daily/)
+- [AI apps for business on WhatsApp](https://ahujainfosystems.in/ai-solutions/): LeadCatcher (auto-reply to enquiries, ₹2,999/month), PayChase (payment reminders, ₹1,999), ReviewBoost (Google reviews, ₹1,499), QuoteGenie (instant branded quotations, ₹2,499), DailyBrief (9 PM owner report, ₹1,499), ContentPilot (weekly reel scripts and captions, ₹1,999); 7-day free trial, prices excl. GST
+- [Staff attendance app](https://ahujainfosystems.in/attendance/): field staff check in with a bike-meter photo read automatically, GPS, site name, hours, KMs, advances and salary in the owner's Google Sheet; works offline; ₹999/month + ₹99 per staff
+- [Contact](https://ahujainfosystems.in/contact/)
 
-- AutoReel & Social AI Studio (https://ahujainfosystems.com/autoreel-studio/): AI edits raw video from Google Drive into Reels with 3D graphics, beat-sync, captions and optional AI presenter; writes hashtags/SEO; schedules to Instagram, Facebook, YouTube; white-label for agencies.
-- Mega Deals (https://ahujainfosystems.com/deals/): 70+ price-checked Amazon/Flipkart affiliate deals, 10 new daily.
+- AutoReel & Social AI Studio (https://ahujainfosystems.in/autoreel-studio/): AI edits raw video from Google Drive into Reels with 3D graphics, beat-sync, captions and optional AI presenter; writes hashtags/SEO; schedules to Instagram, Facebook, YouTube; white-label for agencies.
+- Mega Deals (https://ahujainfosystems.in/deals/): 70+ price-checked Amazon/Flipkart affiliate deals, 10 new daily.
