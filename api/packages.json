@@ -1,0 +1,428 @@
+{
+ "4-budget": {
+  "name": "4 × HD Camera Set (Budget)",
+  "price": 17167,
+  "list_total": 18261,
+  "rows": [
+   {
+    "item": "CP Plus 2.4MP HD Dome Camera, two-way talk (Indoor)",
+    "desc": "",
+    "qty": 2,
+    "rate": 1439,
+    "amt": 2878
+   },
+   {
+    "item": "CP Plus 2.4MP HD Bullet Camera, two-way talk (Outdoor)",
+    "desc": "",
+    "qty": 2,
+    "rate": 1496,
+    "amt": 2992
+   },
+   {
+    "item": "CP Plus 4-Channel DVR",
+    "desc": "Recorder with mobile view",
+    "qty": 1,
+    "rate": 3470,
+    "amt": 3470
+   },
+   {
+    "item": "1TB Hard Disk — Geonix / Consistent (refurbished category)",
+    "desc": "About 15 days of recording for 4 cameras",
+    "qty": 1,
+    "rate": 5040,
+    "amt": 5040
+   },
+   {
+    "item": "4-Channel Power Supply (SMPS)",
+    "desc": "Powers up to 4 cameras",
+    "qty": 1,
+    "rate": 398,
+    "amt": 398
+   },
+   {
+    "item": "CP Plus 3+1 Copper CCTV Cable (90 m bundle)",
+    "desc": "Approx. 120 m needed",
+    "qty": 2,
+    "rate": 1418,
+    "amt": 2836
+   },
+   {
+    "item": "Junction Box",
+    "desc": "1 per camera",
+    "qty": 4,
+    "rate": 37,
+    "amt": 148
+   },
+   {
+    "item": "2U Rack",
+    "desc": "",
+    "qty": 1,
+    "rate": 499,
+    "amt": 499
+   },
+   {
+    "item": "Connectors, clamps & fittings",
+    "desc": "",
+    "qty": 4,
+    "rate": null,
+    "amt": null
+   }
+  ],
+  "note": "Complete system · CP Plus Analog 2.4MP (two-way talk) · 4-channel recorder; 2 indoor + 2 outdoor cameras · 15 days recording"
+ },
+ "4-value": {
+  "name": "4 × IP Camera Set – Nexivue 2MP (Affordable)",
+  "price": 24445,
+  "list_total": 25997,
+  "rows": [
+   {
+    "item": "Nexivue 2MP IP Dome Camera (Indoor) (5A2EU-4)",
+    "desc": "",
+    "qty": 2,
+    "rate": 2658,
+    "amt": 5316
+   },
+   {
+    "item": "Nexivue 2MP IP Bullet Camera (Outdoor) (5A2TU-4)",
+    "desc": "",
+    "qty": 2,
+    "rate": 2722,
+    "amt": 5444
+   },
+   {
+    "item": "Nexivue 4-Channel NVR (9-ch 7A09A-H1)",
+    "desc": "Recorder with mobile view",
+    "qty": 1,
+    "rate": 4306,
+    "amt": 4306
+   },
+   {
+    "item": "1TB Hard Disk — Geonix / Consistent (refurbished category)",
+    "desc": "About 15 days of recording for 4 cameras",
+    "qty": 1,
+    "rate": 5040,
+    "amt": 5040
+   },
+   {
+    "item": "CP Plus 4-Port PoE Switch",
+    "desc": "Powers cameras over the network cable",
+    "qty": 1,
+    "rate": 1164,
+    "amt": 1164
+   },
+   {
+    "item": "CP Plus Cat6 Copper Cable",
+    "desc": "Approx. 120 m",
+    "qty": 120,
+    "rate": 34,
+    "amt": 4080
+   },
+   {
+    "item": "Junction Box",
+    "desc": "1 per camera",
+    "qty": 4,
+    "rate": 37,
+    "amt": 148
+   },
+   {
+    "item": "2U Rack",
+    "desc": "",
+    "qty": 1,
+    "rate": 499,
+    "amt": 499
+   },
+   {
+    "item": "Connectors, clamps & fittings",
+    "desc": "",
+    "qty": 4,
+    "rate": null,
+    "amt": null
+   }
+  ],
+  "note": "Complete system · Nexivue IP 2MP · 4-channel recorder; 2 indoor + 2 outdoor cameras · 15 days recording"
+ },
+ "4-premium": {
+  "name": "4 × CP Plus 4MP IP Set (Premium)",
+  "price": 37277,
+  "list_total": 39650,
+  "rows": [
+   {
+    "item": "CP Plus 4MP IP Dome Camera (Indoor) (DA41L3C-LQ)",
+    "desc": "",
+    "qty": 2,
+    "rate": 4174,
+    "amt": 8348
+   },
+   {
+    "item": "CP Plus 4MP IP Bullet Camera (Outdoor) (TA41L3C-LQ)",
+    "desc": "",
+    "qty": 2,
+    "rate": 4237,
+    "amt": 8474
+   },
+   {
+    "item": "CP Plus 8-Channel NVR (4K, 2 SATA 4K4082-V4)",
+    "desc": "Recorder with mobile view — room to add more cameras later",
+    "qty": 1,
+    "rate": 8642,
+    "amt": 8642
+   },
+   {
+    "item": "2TB Hard Disk — Geonix / Consistent (refurbished category)",
+    "desc": "About 15 days of recording for 4 cameras",
+    "qty": 1,
+    "rate": 8295,
+    "amt": 8295
+   },
+   {
+    "item": "CP Plus 4-Port PoE Switch",
+    "desc": "Powers cameras over the network cable",
+    "qty": 1,
+    "rate": 1164,
+    "amt": 1164
+   },
+   {
+    "item": "CP Plus Cat6 Copper Cable",
+    "desc": "Approx. 120 m",
+    "qty": 120,
+    "rate": 34,
+    "amt": 4080
+   },
+   {
+    "item": "Junction Box",
+    "desc": "1 per camera",
+    "qty": 4,
+    "rate": 37,
+    "amt": 148
+   },
+   {
+    "item": "2U Rack",
+    "desc": "",
+    "qty": 1,
+    "rate": 499,
+    "amt": 499
+   },
+   {
+    "item": "Connectors, clamps & fittings",
+    "desc": "",
+    "qty": 4,
+    "rate": null,
+    "amt": null
+   }
+  ],
+  "note": "Complete system · CP Plus IP 4MP · 8-channel recorder; 2 indoor + 2 outdoor cameras · 15 days recording"
+ },
+ "8-budget": {
+  "name": "8 × HD Camera Set (Budget)",
+  "price": 28146,
+  "list_total": 29940,
+  "rows": [
+   {
+    "item": "CP Plus 2.4MP HD Dome Camera, two-way talk (Indoor)",
+    "desc": "",
+    "qty": 4,
+    "rate": 1439,
+    "amt": 5756
+   },
+   {
+    "item": "CP Plus 2.4MP HD Bullet Camera, two-way talk (Outdoor)",
+    "desc": "",
+    "qty": 4,
+    "rate": 1496,
+    "amt": 5984
+   },
+   {
+    "item": "CP Plus 8-Channel DVR",
+    "desc": "Recorder with mobile view",
+    "qty": 1,
+    "rate": 4373,
+    "amt": 4373
+   },
+   {
+    "item": "2TB Hard Disk — Geonix / Consistent (refurbished category)",
+    "desc": "About 15 days of recording for 8 cameras",
+    "qty": 1,
+    "rate": 8295,
+    "amt": 8295
+   },
+   {
+    "item": "8-Channel Power Supply (SMPS)",
+    "desc": "Powers up to 8 cameras",
+    "qty": 1,
+    "rate": 483,
+    "amt": 483
+   },
+   {
+    "item": "CP Plus 3+1 Copper CCTV Cable (90 m bundle)",
+    "desc": "Approx. 230 m needed",
+    "qty": 3,
+    "rate": 1418,
+    "amt": 4254
+   },
+   {
+    "item": "Junction Box",
+    "desc": "1 per camera",
+    "qty": 8,
+    "rate": 37,
+    "amt": 296
+   },
+   {
+    "item": "2U Rack",
+    "desc": "",
+    "qty": 1,
+    "rate": 499,
+    "amt": 499
+   },
+   {
+    "item": "Connectors, clamps & fittings",
+    "desc": "",
+    "qty": 8,
+    "rate": null,
+    "amt": null
+   }
+  ],
+  "note": "Complete system · CP Plus Analog 2.4MP (two-way talk) · 8-channel recorder; 4 indoor + 4 outdoor cameras · 15 days recording"
+ },
+ "8-value": {
+  "name": "8 × NexEye 5MP IP Set (Affordable)",
+  "price": 36432,
+  "list_total": 37775,
+  "rows": [
+   {
+    "item": "NexEye / GigaPlus 5MP IP Dome Camera (Indoor)",
+    "desc": "Offer price ₹1,900 · subject to availability · OEM brand · 5MP dual light (colour + IR night vision) · built-in mic",
+    "qty": 4,
+    "rate": 1900,
+    "amt": 7600
+   },
+   {
+    "item": "NexEye / GigaPlus 5MP IP Bullet Camera (Outdoor)",
+    "desc": "Offer price ₹1,900 · subject to availability · OEM brand · 5MP dual light (colour + IR night vision) · built-in mic",
+    "qty": 4,
+    "rate": 1900,
+    "amt": 7600
+   },
+   {
+    "item": "CP Plus 8-Channel NVR",
+    "desc": "Recorder with mobile view",
+    "qty": 1,
+    "rate": 5612,
+    "amt": 5612
+   },
+   {
+    "item": "1TB Hard Disk — Geonix / Consistent (refurbished category)",
+    "desc": "1TB hard disk with this offer",
+    "qty": 1,
+    "rate": 5040,
+    "amt": 5040
+   },
+   {
+    "item": "CP Plus 8-Port Gigabit PoE Switch",
+    "desc": "Powers 8 cameras over network cable · gigabit",
+    "qty": 1,
+    "rate": 3308,
+    "amt": 3308
+   },
+   {
+    "item": "CP Plus Cat6 Copper Cable",
+    "desc": "Approx. 230 m",
+    "qty": 230,
+    "rate": 34,
+    "amt": 7820
+   },
+   {
+    "item": "Junction Box",
+    "desc": "1 per camera",
+    "qty": 8,
+    "rate": 37,
+    "amt": 296
+   },
+   {
+    "item": "2U Rack",
+    "desc": "",
+    "qty": 1,
+    "rate": 499,
+    "amt": 499
+   },
+   {
+    "item": "Connectors, clamps & fittings",
+    "desc": "",
+    "qty": 8,
+    "rate": null,
+    "amt": null
+   }
+  ],
+  "note": "Complete system · NexEye / GigaPlus IP 5MP · 8-channel recorder; 4 indoor + 4 outdoor cameras · 15 days recording"
+ },
+ "8-premium": {
+  "name": "8 × CP Plus 4MP IP Set (Premium)",
+  "price": 69032,
+  "list_total": 73424,
+  "rows": [
+   {
+    "item": "CP Plus 4MP IP Dome Camera (Indoor) (DA41L3C-LQ)",
+    "desc": "",
+    "qty": 4,
+    "rate": 4174,
+    "amt": 16696
+   },
+   {
+    "item": "CP Plus 4MP IP Bullet Camera (Outdoor) (TA41L3C-LQ)",
+    "desc": "",
+    "qty": 4,
+    "rate": 4237,
+    "amt": 16948
+   },
+   {
+    "item": "CP Plus 8-Channel NVR (4K, 2 SATA 4K4082-V4)",
+    "desc": "Recorder with mobile view",
+    "qty": 1,
+    "rate": 8642,
+    "amt": 8642
+   },
+   {
+    "item": "4TB WD Purple Surveillance Hard Disk (3-year warranty)",
+    "desc": "About 15 days of recording for 8 cameras",
+    "qty": 1,
+    "rate": 19215,
+    "amt": 19215
+   },
+   {
+    "item": "CP Plus 8-Port Gigabit PoE Switch",
+    "desc": "Powers 8 cameras over network cable · gigabit",
+    "qty": 1,
+    "rate": 3308,
+    "amt": 3308
+   },
+   {
+    "item": "CP Plus Cat6 Copper Cable",
+    "desc": "Approx. 230 m",
+    "qty": 230,
+    "rate": 34,
+    "amt": 7820
+   },
+   {
+    "item": "Junction Box",
+    "desc": "1 per camera",
+    "qty": 8,
+    "rate": 37,
+    "amt": 296
+   },
+   {
+    "item": "2U Rack",
+    "desc": "",
+    "qty": 1,
+    "rate": 499,
+    "amt": 499
+   },
+   {
+    "item": "Connectors, clamps & fittings",
+    "desc": "",
+    "qty": 8,
+    "rate": null,
+    "amt": null
+   }
+  ],
+  "note": "Complete system · CP Plus IP 4MP · 8-channel recorder; 4 indoor + 4 outdoor cameras · 15 days recording"
+ }
+}

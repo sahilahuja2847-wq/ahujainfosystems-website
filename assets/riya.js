@@ -15,16 +15,16 @@ P.innerHTML='<div class="ry-hd"><span class="ry-av" aria-hidden="true">R</span><
 '<div class="ry-ft">AI assistant · chats are read by our team · <a href="mailto:ahujainfosystems2847@gmail.com" style="color:#7DD3FC">email us</a></div>';
 document.body.appendChild(btn);document.body.appendChild(P);
 var log=P.querySelector('.ry-log'),chips=P.querySelector('.ry-chips'),ta=P.querySelector('textarea'),form=P.querySelector('form'),sendB=form.querySelector('button');
-function add(role,text){var d=document.createElement('div');d.className='ry-m '+(role==='riya'?'r':'u');d.innerHTML=linkify(text);log.appendChild(d);log.scrollTop=log.scrollHeight}
-function render(){log.innerHTML='';if(!st.msgs.length)add('riya','Namaste! Main Riya hoon, Ahuja Infosystems se. CCTV, WiFi, door lock ya kisi bhi setup ka price chahiye? Bataiye kya lagwana hai.');st.msgs.forEach(function(m){add(m.role,m.text)});
+function add(role,text,q){var d=document.createElement('div');d.className='ry-m '+(role==='riya'?'r':'u');d.innerHTML=linkify(text);if(q&&/^\/api\/quote\.php\?q=[0-9a-f-]+$/.test(q)){var b=document.createElement('a');b.className='ry-q';b.href=q;b.target='_blank';b.rel='noopener';b.textContent='📄 View / download quotation (PDF or image)';d.appendChild(b)}log.appendChild(d);log.scrollTop=log.scrollHeight}
+function render(){log.innerHTML='';if(!st.msgs.length)add('riya','Namaste! Main Riya hoon, Ahuja Infosystems se. CCTV, WiFi, door lock ya kisi bhi setup ka price chahiye? Bataiye kya lagwana hai.');st.msgs.forEach(function(m){add(m.role,m.text,m.q)});
  chips.innerHTML=st.msgs.length?'':['4 camera ghar ke liye','Shop/office CCTV','Factory ya warehouse','Site visit book karni hai'].map(function(c){return '<button type="button">'+c+'</button>'}).join('')}
 chips.addEventListener('click',function(e){if(e.target.tagName==='BUTTON')send(e.target.textContent)});
 var busy=false;
 function send(text){text=(text||'').trim();if(!text||busy)return;busy=true;sendB.disabled=true;chips.innerHTML='';
  st.msgs.push({role:'user',text:text});save();add('user',text);ta.value='';
  var ty=document.createElement('div');ty.className='ry-m r ry-typing';ty.innerHTML='<i></i><i></i><i></i>';log.appendChild(ty);log.scrollTop=log.scrollHeight;
- fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sid:st.sid,page:location.pathname+' — '+document.title,messages:st.msgs.slice(-16)})})
- .then(function(r){return r.json()}).then(function(j){ty.remove();var t=(j&&j.reply)||'Sorry, please try again in a moment.';if(j&&j.sid)st.sid=j.sid;st.msgs.push({role:'riya',text:t});save();add('riya',t)})
+ fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sid:st.sid,page:location.pathname+' — '+document.title,messages:st.msgs.slice(-12).map(function(m){return{role:m.role,text:m.text}})})})
+ .then(function(r){return r.json()}).then(function(j){ty.remove();var t=(j&&j.reply)||'Sorry, please try again in a moment.';if(j&&j.sid)st.sid=j.sid;st.msgs.push({role:'riya',text:t,q:(j&&j.quote_url)||''});save();add('riya',t,(j&&j.quote_url)||'')})
  .catch(function(){ty.remove();add('riya','Network issue. Please try again, or email ahujainfosystems2847@gmail.com.')})
  .then(function(){busy=false;sendB.disabled=false;ta.focus()});}
 form.addEventListener('submit',function(e){e.preventDefault();send(ta.value)});
