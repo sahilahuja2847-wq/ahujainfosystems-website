@@ -6,7 +6,7 @@
   function post(b) { return fetch(API, { method: "POST", body: JSON.stringify(b) }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
   var img = function (c) { return /^[a-z0-9-]+$/.test(c || "") ? "/assets/photo/" + c + "-sm.webp" : (/^https:\/\/images\.unsplash\.com\//.test(c || "") ? c : "/assets/photo/cctv-dark-sm.webp"); };
   var big = function (c) { return /^[a-z0-9-]+$/.test(c || "") ? "/assets/photo/" + c + ".webp" : (/^https:\/\/images\.unsplash\.com\//.test(c || "") ? c : "/assets/photo/cctv-dark.webp"); };
-  function link(p) { return p.drive ? "/blog/read/?s=" + encodeURIComponent(p.slug) : "/blog/" + p.slug + "/"; }
+  function link(p) { return p.drive ? "/blog/p/" + encodeURIComponent(p.slug) + "/" : "/blog/" + p.slug + "/"; }
   function card(p) {
     return '<a class="bcard" href="' + link(p) + '"><span class="bim" style="--img:url(' + esc(img(p.cover)) + ')"></span><span class="bbd"><small>' + esc(p.cat || "Guides") + " · " + esc(p.date || "") +
       '</small><b>' + esc(p.title) + '</b><span>' + esc(p.desc || "") + '</span></span></a>';
