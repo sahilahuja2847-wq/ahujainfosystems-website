@@ -21,10 +21,5 @@ Create a **private** repo on GitHub named `ahujainfosystems-website` (empty, no 
 3. Click **Create**, then turn on **Auto Deployment** and copy the webhook URL into GitHub → repo → Settings → **Webhooks** → Add webhook (Content type: application/json, push event).
 4. From now on every change pushed to `main` goes live in under a minute. Delete `.github/workflows/deploy.yml` if you use this option.
 
-### Option B — GitHub Actions FTP (works on every Hostinger plan)
-1. hPanel → Files → **FTP Accounts**: note hostname, username, set a password.
-2. GitHub → repo → Settings → Secrets and variables → Actions → add `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`.
-3. Every push to `main` runs `.github/workflows/deploy.yml` and uploads only changed files.
-
 ## After any update
 Purge the Hostinger cache if a page still looks old.
