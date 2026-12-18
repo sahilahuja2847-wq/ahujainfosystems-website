@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NightWatch AI live demo | Ahuja Infosystems</title>
+<link rel="canonical" href="https://ahujainfosystems.com/nightwatch/">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+<meta name="description" content="NightWatch AI turns your existing CCTV into an AI guard: hostels, warehouses & logistics, industry operations. Try a live prototype made for your company in 60 seconds.">
+<meta name="theme-color" content="#0a0d13">
+<style>
+:root{--bg:#05060B;--panel:#0d111b;--panel2:#131926;--line:#1d2536;--txt:#ECEFF7;--mut:#8F98AD;--red:#ef4444;--green:#22c55e;--amber:#f59e0b;--blue:#4F7CFF;--cy:#2EE6D6;--grad:linear-gradient(120deg,#2EE6D6,#4F7CFF 55%,#7C5CFF);--rad:14px}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 Inter,'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.ic{flex:none;vertical-align:-3px}
+.btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;background:var(--grad);color:#04121A;border:0;border-radius:12px;padding:11px 18px;font-weight:700;box-shadow:0 8px 26px rgba(46,230,214,.28)}
+.btn.ghost{background:var(--panel2);color:var(--txt);box-shadow:none;border:1px solid var(--line)}.btn.wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;box-shadow:0 8px 24px rgba(37,211,102,.3)}.btn.sm{white-space:nowrap;padding:7px 12px;font-size:13.5px;border-radius:9px}
+/* landing */
+.land{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
+.hdr{display:flex;align-items:center;gap:12px}.logo{width:38px;height:38px;border-radius:11px;background:var(--grad);color:#04121A;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(46,230,214,.35)}
+.hdr b{font-size:17px;display:block}.hdr small{color:var(--mut)}.sp{flex:1}
+.hero{text-align:center;padding:56px 0 34px}.hero h1{font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(30px,5vw,52px);line-height:1.08;margin:0 0 14px;letter-spacing:-.8px}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#b5bfd0;max-width:680px;margin:0 auto;font-size:17px}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(46,230,214,.35);background:rgba(46,230,214,.08);color:#CFE9F2;border-radius:99px;padding:5px 13px;font-size:13px;margin-bottom:18px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 0 4px rgba(46,230,214,.2);animation:pu 1.6s infinite}@keyframes pu{50%{opacity:.35}}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.2s;cursor:pointer}
+.pcard:hover{transform:translateY(-4px);border-color:rgba(46,230,214,.55);box-shadow:0 18px 40px #0008}
+.pcard .im{height:190px;background-size:cover;background-position:center;position:relative}
+.pcard .im:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#111620)}
+.pcard .tag{position:absolute;left:14px;top:14px;z-index:1;background:#0a0d13cc;border:1px solid #ffffff22;border-radius:99px;padding:3px 10px;font-size:12px;backdrop-filter:blur(6px)}
+.pcard .bd{padding:4px 20px 20px;flex:1;display:flex;flex-direction:column}.pcard h3{margin:0 0 6px;font-size:21px}
+.pcard ul{margin:8px 0 16px;padding:0;list-style:none;color:#b5bfd0;font-size:14px}.pcard li{padding:3px 0 3px 22px;position:relative}
+.pcard li:before{content:"";position:absolute;left:2px;top:10px;width:10px;height:6px;border-left:2px solid #22c55e;border-bottom:2px solid #22c55e;transform:rotate(-45deg)}
+.pcard .btn{margin-top:auto}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.how div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.how b{display:block;margin-bottom:4px}.how small{color:var(--mut)}
+.how em{font-style:normal;color:var(--cy);font-weight:800;font-size:13px}
+.foot{color:var(--mut);text-align:center;margin-top:40px;font-size:13px}
+/* modal */
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:100;padding:16px;backdrop-filter:blur(4px)}
+.modal.on{display:flex}.mbox{background:var(--panel);border:1px solid var(--line);border-radius:18px;width:100%;max-width:470px;padding:24px;max-height:92vh;overflow:auto}
+label{font-size:13px;color:#b5bfd0;font-weight:500}input,select,textarea{width:100%;background:#0b0f16;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;margin:5px 0 13px;font:inherit}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 3px rgba(46,230,214,.18)}.hint{color:var(--mut);font-size:12.5px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+/* prototype app */
+#proto{display:none}.app{display:flex;height:100vh;height:100dvh}
+.demo-bar{position:fixed;top:0;left:0;right:0;height:44px;background:linear-gradient(90deg,#0e3b46,#1a2350 60%,#2a1d55);display:flex;align-items:center;gap:10px;padding:0 12px;z-index:60;font-size:13.5px}
+.demo-bar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.seg{display:flex;background:#0006;border-radius:9px;padding:3px}.seg button{background:none;border:0;color:#cbd5e1;padding:4px 10px;border-radius:7px;font-size:12.5px}.seg .on{background:#fff;color:#111}
+.stage{position:fixed;top:44px;left:0;bottom:0;right:380px;overflow:hidden;display:flex;justify-content:center;background:#05070b}
+.device{width:100%;height:100%;overflow:hidden;position:relative;background:var(--bg);transition:.3s}
+.stage.phone .device{width:390px;height:calc(100% - 30px);margin-top:15px;border-radius:34px;border:10px solid #1c222d;box-shadow:0 30px 80px #000}
+.side{position:absolute;inset:0 auto 0 0;width:226px;background:linear-gradient(180deg,#0e131c,#0a0d13);border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;z-index:5;overflow:auto}
+.brand{display:flex;gap:10px;align-items:center;padding:2px 8px 18px}.brand .logo{width:34px;height:34px}.brand b{font-size:15px;display:block}.brand small{color:var(--mut);font-size:11px;display:block;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.n{display:flex;gap:11px;align-items:center;padding:9px 11px;border-radius:10px;color:#aab4c5;margin:1px 0;cursor:pointer;font-size:14px}.n:hover{background:var(--panel2);color:#fff}.n.act{background:linear-gradient(90deg,rgba(46,230,214,.16),transparent);color:#fff;box-shadow:inset 3px 0 0 var(--cy)}
+.n.new{animation:glow 2.4s 2}@keyframes glow{50%{background:#22c55e33;color:#fff}}
+.who{margin-top:auto;display:flex;gap:9px;align-items:center;padding:10px;border-top:1px solid var(--line);font-size:12.5px}.av{width:30px;height:30px;border-radius:50%;background:#334155;display:flex;align-items:center;justify-content:center;font-weight:700}
+.wrap{position:absolute;inset:0 0 0 226px;overflow:auto}.top{display:flex;align-items:center;gap:10px;padding:16px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0a0d13ee;backdrop-filter:blur(8px);z-index:3}
+.top h1{font-size:19px;margin:0}.live{font-size:12px;color:#86efac;display:flex;gap:6px;align-items:center}.live:before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px #22c55e33}
+main{padding:20px 24px 90px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:14px 16px;position:relative;overflow:hidden}.kpi:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--tone)}
+.kpi .l{color:var(--mut);font-size:12.5px;display:flex;gap:6px;align-items:center}.kpi .v{font-size:26px;font-weight:800;margin-top:4px;letter-spacing:-.5px}.kpi .s{color:var(--mut);font-size:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:16px}.cols{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+h2{font-size:15px;margin:20px 0 10px;color:#cbd5e1}.cams{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cam{border-radius:12px;overflow:hidden;position:relative;aspect-ratio:16/9;background:#000 center/cover}.cam .ov{position:absolute;inset:0;background:linear-gradient(180deg,#0007,transparent 30%,transparent 70%,#000a)}
+.cam .t{position:absolute;left:10px;top:8px;font-size:12px;font-weight:600}.cam .r{position:absolute;right:10px;top:8px;font-size:11px;color:#fca5a5;display:flex;gap:5px;align-items:center}.cam .r:before{content:"";width:7px;height:7px;border-radius:50%;background:#ef4444;animation:pu 1.2s infinite}
+.cam .ts{position:absolute;left:10px;bottom:7px;font:11px ui-monospace,monospace;color:#e2e8f0}.cam .bx{position:absolute;border:2px solid #facc15;border-radius:4px}.cam .bx span{position:absolute;top:-17px;left:-2px;background:#facc15;color:#111;font-size:10px;padding:0 4px;font-weight:700;white-space:nowrap}
+.feed .it{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}.feed .it:last-child{border:0}.feed .dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none}
+.feed .meta,.meta{color:var(--mut);font-size:12px}
+.b{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:2px 9px;border-radius:99px;background:#1e293b;color:#cbd5e1;font-weight:600;white-space:nowrap}.b.red{background:#7f1d1d55;color:#fca5a5}.b.green{background:#14532d66;color:#86efac}.b.amber{background:#78350f66;color:#fcd34d}.b.blue{background:#1e3a8a66;color:#93c5fd}
+.tbl{overflow:auto;border:1px solid var(--line);border-radius:var(--rad)}table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;color:var(--mut);font-weight:500;font-size:12px;background:var(--panel2);padding:10px 12px}td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:middle}
+.rep{background:#0b141a;border-radius:14px;padding:14px;font-size:13.5px;white-space:pre-wrap;line-height:1.55}.rep .bub{background:#005c4b;border-radius:10px 10px 2px 10px;padding:10px 12px;max-width:520px;margin-left:auto}
+.mnav{display:none}
+.stage.phone .side{display:none}.stage.phone .side.open{display:flex;width:240px;box-shadow:20px 0 40px #000}.stage.phone .wrap{left:0}.stage.phone .kpis{grid-template-columns:1fr 1fr}.stage.phone .cols{grid-template-columns:1fr}.stage.phone .cams{grid-template-columns:1fr}
+.stage.phone main{padding:14px 12px 90px}.stage.phone .top{padding:12px 14px}.stage.phone .mnav{display:flex;position:absolute;left:0;right:0;bottom:0;background:#0e131cf2;border-top:1px solid var(--line);z-index:6}
+.stage.phone .mnav a{flex:1;display:flex;flex-direction:column;align-items:center;font-size:10.5px;padding:8px 0 12px;color:#8b95a7;gap:2px;cursor:pointer}.stage.phone .mnav a.act{color:var(--cy)}.stage.phone .hide-m{display:none}
+.stage.phone .tbl td,.stage.phone .tbl th{padding:8px}
+/* agent */
+.agent{position:fixed;top:44px;right:0;bottom:0;width:380px;background:#0d1119;border-left:1px solid var(--line);display:flex;flex-direction:column;z-index:50}
+.ah{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}.ah .av{background:var(--grad);color:#04121A}.ah small{color:#86efac;font-size:11.5px;display:block}
+.msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14px;white-space:pre-wrap}.m.bot{background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:4px}.m.me{background:linear-gradient(135deg,#155e75,#3730a3);margin-left:auto;border-bottom-right-radius:4px}
+.m .fz{display:block;margin-top:7px}.m.sys{align-self:center;background:#14532d44;color:#86efac;font-size:12.5px;border-radius:99px;padding:5px 12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}.chips button{background:var(--panel2);border:1px solid var(--line);color:#cbd5e1;border-radius:99px;padding:5px 11px;font-size:12.5px}
+.ain{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}.ain textarea{margin:0;resize:none;height:44px}.ain .btn{padding:0 14px}
+.typing{display:inline-flex;gap:4px}.typing i{width:7px;height:7px;border-radius:50%;background:#94a3b8;animation:pu 1s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+.afab,.afab-x{display:none}
+@media(max-width:980px){.cards{grid-template-columns:1fr}.how{grid-template-columns:1fr 1fr}.stage{right:0}.agent{display:none;width:100%;top:auto;height:72vh;border-radius:18px 18px 0 0;border-top:1px solid var(--line)}.agent.open{display:flex}
+.afab-x{display:inline-flex}.demo-bar .seg{display:none}.agent.open~.afab,.afab.hid{display:none}.afab{display:flex;position:fixed;right:16px;bottom:86px;z-index:55;border-radius:99px;padding:12px 16px}.demo-bar .hide-s{display:none}
+.side{display:none}.side.open{display:flex;width:240px;box-shadow:20px 0 40px #000}.wrap{left:0}.kpis{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}.cams{grid-template-columns:1fr}main{padding:14px 12px 90px}.top{padding:12px 14px}
+.mnav{display:flex;position:absolute;left:0;right:0;bottom:0;background:#0e131cf2;border-top:1px solid var(--line);z-index:6}.mnav a{flex:1;display:flex;flex-direction:column;align-items:center;font-size:10.5px;padding:8px 0 12px;color:#8b95a7;gap:2px;cursor:pointer}.mnav a.act{color:var(--cy)}.hide-m{display:none}}
+@media(max-width:520px){.g2{grid-template-columns:1fr}.how{grid-template-columns:1fr}.hero{padding:34px 0 20px}}
+</style>
+</head>
+<body>
+
+<!-- ============ LANDING ============ -->
+<div id="landing" class="land">
+  <div class="hdr"><a href="/" style="display:flex;gap:12px;align-items:center"><img src="/assets/logo.svg" alt="" width="38" height="38"><div><b>NightWatch AI</b><small>by Ahuja Infosystems · Pan India</small></div></a><span class="sp"></span>
+    <a class="btn wa sm" id="waTop" target="_blank" rel="noopener"><span data-i="chat"></span>WhatsApp us</a></div>
+  <div class="hero">
+    <div class="pill"><i></i> Works with your existing CCTV — any brand</div>
+    <h1>Turn your cameras into an <span>AI guard</span><br>that never sleeps</h1>
+    <p>Pick your business below. Tell us your company name — we build a live prototype of <b>your own app</b> in seconds, and our AI assistant answers anything you want to add.</p>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div class="how">
+    <div><em>01</em><b>Pick your business</b><small>Hostel, warehouse or industry.</small></div>
+    <div><em>02</em><b>Enter your details</b><small>Company, phone, location.</small></div>
+    <div><em>03</em><b>See your own app</b><small>Dashboard, phone app, alerts, morning report.</small></div>
+    <div><em>04</em><b>Ask for anything</b><small>AI checks if it's possible and adds it live.</small></div>
+  </div>
+  <div class="foot">© Ahuja Infosystems · Sonipat, Haryana · CCTV · Networking · AI integration<br>Your details are used only to prepare your demo and contact you about it.</div>
+</div>
+
+<!-- ============ FORM ============ -->
+<div class="modal" id="modal"><div class="mbox">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><div class="logo" style="width:32px;height:32px" data-i="shield"></div><b id="fTitle" style="font-size:18px">Your demo</b><span class="sp"></span><button class="btn ghost sm" onclick="closeForm()">✕</button></div>
+  <p class="hint" style="margin-top:0">We put these details into the prototype so you see exactly what you'd get.</p>
+  <form id="form" autocomplete="on">
+    <label>Company / institution name *</label><input name="company" required maxlength="60" placeholder="e.g. Sunrise Girls Hostel">
+    <div class="g2"><div><label>Your name *</label><input name="name" required maxlength="40" placeholder="Full name"></div>
+    <div><label>Phone (WhatsApp) *</label><input name="phone" required type="tel" inputmode="tel" pattern="[0-9+ ]{10,15}" maxlength="15" placeholder="98xxxxxxxx"></div></div>
+    <div class="g2"><div><label>City / location *</label><input name="city" required maxlength="40" placeholder="e.g. Sonipat"></div>
+    <div><label>No. of sites / branches</label><select name="sites"><option>1</option><option>2–3</option><option>4–10</option><option>10+</option></select></div></div>
+    <label>Approx. cameras</label><select name="cams"><option>Up to 16</option><option>17–32</option><option>33–64</option><option>64+</option></select>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin-bottom:14px"><input type="checkbox" required style="width:auto;margin:3px 0 0"> <span class="hint">I agree that Ahuja Infosystems may contact me on this number about this demo.</span></label>
+    <button class="btn" style="width:100%">Build my prototype →</button>
+  </form>
+</div></div>
+
+<!-- ============ PROTOTYPE ============ -->
+<div id="proto">
+  <div class="demo-bar"><button class="btn ghost sm" onclick="backHome()">← Back</button><b id="dbTitle"></b><span class="sp"></span>
+    <div class="seg"><button id="vDesk" class="on" onclick="view('desk')">Desktop</button><button id="vPhone" onclick="view('phone')">Phone</button></div>
+    <a class="btn wa sm hide-s" id="waBar" target="_blank" rel="noopener">Talk to Sahil</a></div>
+  <div class="stage" id="stage"><div class="device" id="device">
+    <nav class="side" id="side"></nav>
+    <div class="wrap" id="wrapEl"><div class="top"><button class="btn ghost sm" id="menuBtn" style="display:none" onclick="toggleSide()">☰</button><h1 id="ttl"></h1><span class="sp"></span><span class="live hide-m">AI live</span></div><main id="main"></main></div>
+    <div class="mnav" id="mnav"></div>
+  </div></div>
+  <button class="btn afab" id="afab" onclick="document.getElementById('agent').classList.add('open');this.classList.add('hid')"><span data-i="spark"></span>Ask AI</button>
+  <aside class="agent" id="agent">
+    <div class="ah"><div class="av" data-i="spark"></div><div><b>NightWatch assistant</b><small>● online — ask for any feature</small></div><span class="sp"></span><button class="btn ghost sm afab-x" onclick="document.getElementById('agent').classList.remove('open');document.getElementById('afab').classList.remove('hid')">✕</button></div>
+    <div class="msgs" id="msgs"></div>
+    <div class="chips" id="chips"></div>
+    <form class="ain" id="ain"><textarea id="q" placeholder="e.g. Can it detect helmets? / Send parents a message?" maxlength="600"></textarea><button class="btn">➤</button></form>
+  </aside>
+</div>
+
+<script>
+/* ======================= CONFIG (edit here) ======================= */
+const CFG = {
+  whatsapp: "917010000793",   // Ahuja Infosystems WhatsApp (messages)
+  // Ahuja's own API = the Google Apps Script behind the quote tool (Gemini AI + "Ahuja Leads" sheet).
+  api: "https://script.google.com/macros/s/AKfycbzomxgjr9Tj5J8AAo2hURJBYnqTki9I2lNboL8bhfSd5Lm9APwIbt-MltEUlccOEJD8/exec",
+  brainUrl: "brain.md"        // only used for the preview inside Claude; the live brain is "nightwatch-brain.md" in Google Drive
+};
+const SID = (()=>{try{let v=sessionStorage.getItem("nw_sid");if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,7);sessionStorage.setItem("nw_sid",v)}return v}catch(e){return Date.now().toString(36)}})();
+function api(body){return fetch(CFG.api,{method:"POST",body:JSON.stringify(Object.assign({sid:SID},body))}).then(r=>r.ok?r.json():null)}
+
+/* ======================= ICONS ======================= */
+const I = {
+  shield:'<path d="M12 2 20 5v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="m9 12 2 2 4-4"/>',
+  home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  camera:'<path d="M15 10l5-3v10l-5-3z"/><rect x="2" y="6" width="13" height="12" rx="2"/>',
+  bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 0 0 4 0"/>',
+  visitor:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.5"/><path d="M5 17c.8-2 2.3-3 4-3s3.2 1 4 3M15 9h3M15 13h3"/>',
+  hostel:'<path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/>',
+  truck:'<path d="M1 6h13v10H1zM14 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
+  box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+  users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c.9-3 3.2-4.5 6-4.5s5.1 1.5 6 4.5"/><circle cx="17" cy="9" r="2.3"/><path d="M16 15c2.3 0 4 1.2 5 3.5"/>',
+  face:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="10" r="3"/><path d="M8 17c1-1.6 2.4-2.4 4-2.4s3 .8 4 2.4"/>',
+  report:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+  building:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', walk:'<circle cx="13" cy="4" r="2"/><path d="m9 21 2-6 3 3v3M7 12l3-4 3 1 2 4 3 1M11 15l-1-4"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', fire:'<path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-4 5-4 7-1-1-2-2-2-4-2 2-3 5-3 9 0 4 3 7 7 7z"/>',
+  helmet:'<path d="M3 17h18v2H3zM5 17a7 7 0 0 1 14 0M12 6v5"/>', id:'<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M14 10h5M14 14h3"/>',
+  car:'<path d="M3 13l2-5h14l2 5v5H3z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>', chat:'<path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/>',
+  spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>', lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
+};
+const ic=(n,s=18)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[n]||I.shield}</svg>`;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=ic(el.dataset.i,el.classList.contains('logo')?19:16)+el.innerHTML);
+const wa=(t)=>`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t)}`;
+document.getElementById('waTop').href=wa("Hi Sahil, I want to know about NightWatch AI.");
+
+/* ======================= PRODUCTS ======================= */
+const PRODUCTS = {
+  hostel:{name:"Hostel", tag:"Boys' & girls' hostels, PGs", img:"/assets/photo/hostel.webp",
+    points:["Late entry & not-back-at-curfew list by face","Outsider at gate at night — instant WhatsApp","Gatherings in corridors after lights-out","Digital visitor register with photo","Warden / admin / head-office logins"]},
+  warehouse:{name:"Warehouse & Logistics", tag:"Warehouses, godowns, transporters", img:"/assets/photo/warehouse.webp",
+    points:["Truck entry/exit with number plate (AI)","Which truck at which dock, loading time","Loading count per truck vs loading slip","Idle dock & unregistered truck alerts","Morning dispatch report per dock"]},
+  industry:{name:"Industry Operations", tag:"Factories, plants, offices", img:"/assets/photo/factory.webp",
+    points:["Learns normal work for 48 h, then flags idle/away","Guard post presence & patrol rounds","Face attendance — late & absent","Visitor register at the gate","Night intruder call + photo alert"]}
+};
+document.getElementById('cards').innerHTML=Object.entries(PRODUCTS).map(([k,p])=>`<div class="pcard" onclick="openForm('${k}')"><div class="im" style="background-image:url('${p.img}')"><span class="tag">${esc(p.tag)}</span></div>
+<div class="bd"><h3>${esc(p.name)}</h3><ul>${p.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button class="btn">See my prototype →</button></div></div>`).join("");
+
+/* ======================= FORM ======================= */
+let ED="hostel", INFO={}, STATE=null, HIST=[], NOTES=[];
+function openForm(k){ED=k;document.getElementById('fTitle').textContent=PRODUCTS[k].name+" — your demo";document.getElementById('modal').classList.add('on');setTimeout(()=>document.querySelector('#form input').focus(),50)}
+function closeForm(){document.getElementById('modal').classList.remove('on')}
+document.getElementById('form').addEventListener('submit',ev=>{ev.preventDefault();const f=new FormData(ev.target);
+  INFO=Object.fromEntries([...f.entries()].map(([k,v])=>[k,String(v).trim()]));closeForm();sendLead("form");start();});
+function sendLead(kind,extra){try{api({action:"nw_lead",kind,edition:ED,info:INFO,notes:NOTES,extra:extra||"",page:location.pathname}).catch(()=>{})}catch(e){}}
+
+/* ======================= DEMO DATA ======================= */
+const short=s=>s.split(/\s+/).slice(0,3).join(" ");
+function hhmm(h,m){const ap=h>=12?"PM":"AM";const hh=((h+11)%12)+1;return `${hh}:${String(m).padStart(2,"0")} ${ap}`}
+function gen(){
+  const C=INFO.company||"Your Company", city=INFO.city||"Sonipat", multi=(INFO.sites||"1")!=="1";
+  const site=n=>`${short(C)} – ${n}`;
+  const sites=multi?[site(city),site(city+" 2"),site(city+" 3")]:[site(city)];
+  const S={company:C,city,sites,custom:[],extraAlerts:[],extraCams:[],extraReport:[],renames:{}};
+  if(ED==="hostel"){
+    S.nav=[["org","building","All hostels"],["home","home","Overview"],["hostel","hostel","In / out board"],["visitors","visitor","Visitors"],["people","face","Residents & IDs"],["reports","report","Morning report"],["team","users","Team & access"]];
+    S.kpis=[["Inside now","142","of 150 residents","hostel","#22c55e"],["Out now","8","2 after curfew","walk","#f59e0b"],["Late entries","3","last night","clock","#ef4444"],["Visitors today","11","photo + time","visitor","#3b82f6"]];
+    S.cams=[["Main gate (IN)","hostel","62% 40%",[["Resident",30,35,14,50]]],["Main gate (OUT)","hostel","20% 60%",[]],["2nd floor corridor","hostel","80% 30%",[["Person",55,30,12,45],["Person",70,32,12,44]]],["Reception desk","hostel","40% 80%",[["VISITOR",40,30,16,52]]]];
+    S.alerts=[["red","LATE ENTRY: Arjun S. (Room 204) came in at 10:47 PM","Main gate · curfew 10:00 PM"],["red","OUTSIDER at hostel gate at 1:12 AM — not a resident","Photo sent to warden on WhatsApp"],["amber","GROUP of 6 people in 2nd floor corridor at 12:30 AM","Lights-out 11:00 PM"],["amber","CURFEW 10:00 PM — 2 residents NOT BACK: Rahul V., Karan M.","List sent to warden & admin"],["blue","Visitor at Reception 6:40 PM (visit no. 3)","Guard added: Mr. Sharma, to meet Room 112"],["green","Night guard on post 97% · patrol 7 of 8 rounds","Guard monitoring"]];
+    S.report=`🛡️ NightWatch report – ${sites[0]}\nNight of ${dstr(-1)} · 8:00 AM summary\n\n🏠 Late entries 3 · outsiders at gate 1 ⚠️\n   • 10:47 PM Arjun S. came in after curfew\n   • 11:20 PM Vikram S. came in after curfew\n   🔴 Still out: Karan M.\n👥 Corridor 2F: 1 gathering · max 6 people\n🧾 Visitors 11 · 1 outside hours\n💂 Guard on post 97% ✅ · 🚶 Patrol 7/8 rounds\n🚨 Intruder alerts: none ✅`;
+  } else if(ED==="warehouse"){
+    S.nav=[["org","building","All sites"],["home","home","Overview"],["trucks","truck","Trucks & docks"],["docks","box","Dock board"],["visitors","visitor","Visitors"],["reports","report","Morning report"],["team","users","Team & access"]];
+    S.kpis=[["Trucks inside","6","in premises now","truck","#3b82f6"],["At docks","3","loading now","box","#f59e0b"],["Dispatched today","18","out of gate","truck","#22c55e"],["Loading moves","2,340","counted by AI","walk","#a855f7"]];
+    S.cams=[["Main gate (ANPR)","gate","center",[]],["Dock 2","dock","center",[]],["Dock 3","warehouse","30% 50%",[["Worker",40,45,10,40]]],["Yard","warehouse","80% 60%",[["truck",20,40,40,40]]]];
+    S.alerts=[["red","Truck at Dock 4 was NOT registered at the gate (11:42 AM)","Supervisor notified"],["amber","Dock 1: truck HR55AK7712 waiting, no loading for 25 min","Idle dock alert"],["amber","HR38AB1234 left WITHOUT loading slip · 142 moves counted","Gate · 4:05 PM"],["red","Truck entered OUTSIDE working hours: DL1MC5678 at 11:58 PM","Photo + call to owner"],["blue","IN HR69C4410 at 9:12 AM (trip #233) · Dock 2","Number read by AI"],["green","Night guard on post 96% · patrol 8/8","Guard monitoring"]];
+    S.trucks=[["HR38AB1234","9:12 AM","Dock 2","142","120 bags cement, 20 bags putty","Left 10:40 AM","green"],["HR55AK7712","9:40 AM","Dock 1","96","Loading…","At dock","amber"],["DL1MC5678","10:05 AM","Dock 3","210","180 boxes tiles","Loaded","green"],["HR69C4410","10:20 AM","—","0","—","Waiting","blue"],["UP14DT9081","10:55 AM","Dock 4","64","not entered","At dock","red"],["PB10GH2231","11:30 AM","Dock 2","—","—","Inside","blue"]];
+    S.report=`🛡️ NightWatch report – ${sites[0]}\n${dstr(-1)} 8:00 AM to today 8:00 AM\n\n🚚 Trucks: 24 in · 22 out · 2 still inside ⚠️\n   • HR38AB1234 · in 9:12 · Dock 2 · loading 1h 28m · 142 moves · slip: 120 bags cement, 20 bags putty · out 10:40\n   • UP14DT9081 · Dock 4 · 64 moves ⚠️ not registered at gate\n   • HR11F0921 · 88 moves ⚠️ no loading slip\n   Per dock: Dock 1 6 trucks/610 moves · Dock 2 7/702 · Dock 3 6/655 · Dock 4 5/373\n⏸️ Idle dock alerts: 3\n💂 Guard on post 96% ✅ · 🚶 Patrol 8/8 ✅\n🚨 Intruder alerts: none ✅`;
+  } else {
+    S.nav=[["org","building","All plants"],["home","home","Overview"],["staff","users","Staff work zones"],["attendance","face","Attendance"],["guards","shield","Guards & patrol"],["visitors","visitor","Visitors"],["reports","report","Morning report"],["team","users","Team & access"]];
+    S.kpis=[["Staff present","46","of 52 · 3 late","face","#22c55e"],["Working","87%","of present time","chart","#3b82f6"],["Guard on post","96%","night shift","shield","#a855f7"],["Patrol rounds","7 / 8","1 missed","walk","#f59e0b"]];
+    S.cams=[["Assembly line 1","factory","30% 50%",[["Working",25,30,12,48],["Working",55,35,12,45]]],["Packing area","factory","75% 40%",[["Idle 18m",45,32,12,46]]],["Main gate","factory","50% 80%",[["Staff: Ramesh",40,30,14,50]]],["Guard cabin","factory","10% 30%",[]]];
+    S.alerts=[["amber","Packing station 3: idle for 18 min (normal: active 82%)","Learned baseline · 48 h"],["red","Guard cabin EMPTY 22 min during night duty (2:10 AM)","Call to supervisor"],["amber","Patrol round missed 3:00–4:00 AM (checkpoint B)","Back lane camera"],["blue","Ramesh K. arrived 9:52 AM — LATE by 22 min","Face attendance"],["red","INTRUDER at store yard 1:37 AM — photo + call","Night watch armed"],["green","Line 1: working 91% of present time ✅","Staff monitoring"]];
+    S.staff=[["Line 1 – Station 4","Suresh","91%","12 min","—","green"],["Line 1 – Station 7","Mahesh","88%","20 min","—","green"],["Packing – Station 3","Deepak","62%","48 min","2 idle alerts","amber"],["QC desk","Pooja","94%","8 min","—","green"],["Store","Vinod","—","1h 30m away","learning 70%","blue"]];
+    S.report=`🛡️ NightWatch report – ${sites[0]}\n${dstr(-1)} 8:00 AM to today 8:00 AM\n\n🗓️ Attendance (9:30 duty): 46 of 52 present · 3 late\n🧑‍💼 Line 1: working 91% ✅ · Packing: 62% ⚠️ (2 idle alerts)\n💂 Guard cabin (10 PM–6 AM): on post 96% · away >10 min: 1 time ⚠️\n🚶 Night patrol: 7 of 8 rounds ⚠️ · missed 3–4 AM\n🧾 Visitors: 9\n🚨 Intruder alerts: 1 ⚠️ (store yard 1:37 AM)`;
+  }
+  return S;
+}
+function dstr(d){const x=new Date();x.setDate(x.getDate()+d);return x.toLocaleDateString("en-IN",{weekday:"short",day:"2-digit",month:"short"})}
+
+/* ======================= RENDER ======================= */
+let CUR="home";
+const badge=(t,tone="")=>`<span class="b ${tone}">${esc(t)}</span>`;
+const kpi=(l,v,s,i,t)=>`<div class="kpi" style="--tone:${t}"><div class="l">${ic(i,14)}${esc(l)}</div><div class="v">${esc(v)}</div><div class="s">${esc(s)}</div></div>`;
+const table=(h,rows)=>`<div class="tbl"><table><tr>${h.map(x=>`<th>${esc(x)}</th>`).join("")}</tr>${rows.join("")}</table></div>`;
+function camTile([name,img,pos,boxes]){
+  const src={hostel:"/assets/photo/hostel.webp",warehouse:"/assets/photo/warehouse.webp",factory:"/assets/photo/factory.webp",gate:"/assets/photo/cam_gate.jpg",dock:"/assets/photo/cam_dock.jpg"}[img]||"/assets/photo/"+img+".webp";
+  const t=new Date();return `<div class="cam" style="background-image:url('${src}');background-position:${pos};filter:${img==="gate"||img==="dock"?"none":"saturate(.55) contrast(1.05)"}"><div class="ov"></div>
+  ${(boxes||[]).map(([l,x,y,w,h])=>`<div class="bx" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><span>${esc(l)}</span></div>`).join("")}
+  <span class="t">${esc(name)}</span><span class="r">AI</span><span class="ts">${t.toLocaleDateString("en-IN")} ${t.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})}</span></div>`}
+function feed(items){return `<div class="feed">${items.map(([tone,t,m])=>`<div class="it"><span class="dot" style="background:var(--${tone==="blue"?"blue":tone==="green"?"green":tone==="amber"?"amber":"red"})"></span><div><div>${esc(t)}</div><div class="meta">${esc(m)}</div></div></div>`).join("")}</div>`}
+function navName(k,def){return STATE.renames[def]||def}
+function render(){
+  const S=STATE, P=PRODUCTS[ED];
+  const all=[...S.nav, ...S.custom.map((c,i)=>["c"+i,c.icon||"spark",c.title])];
+  document.getElementById('side').innerHTML=`<div class="brand"><div class="logo">${ic("shield",18)}</div><div><b>NightWatch AI</b><small>${esc(S.company)}</small></div></div>`+
+    all.map(([k,i,l])=>`<a class="n ${k===CUR?"act":""} ${S.fresh===k?"new":""}" onclick="go('${k}')">${ic(i)}${esc(navName(k,l))}</a>`).join("")+
+    `<div class="who"><div class="av">${esc((INFO.name||"U")[0])}</div><div style="min-width:0"><b style="display:block">${esc(INFO.name||"You")}</b><span class="meta">Head office · ${esc(short(S.company))}</span></div></div>`;
+  const mob=[all[1],all[2],all[3],all.find(x=>x[0]==="reports")||all[4]];
+  document.getElementById('mnav').innerHTML=mob.map(([k,i,l])=>`<a class="${k===CUR?"act":""}" onclick="go('${k}')">${ic(i,20)}${esc(navName(k,l).split(" ")[0])}</a>`).join("")+`<a onclick="toggleSide()">${ic("chart",20)}More</a>`;
+  const cur=all.find(x=>x[0]===CUR)||all[1];
+  document.getElementById('ttl').textContent=navName(cur[0],cur[2]);
+  document.getElementById('main').innerHTML=screen(CUR);
+  document.getElementById('dbTitle').textContent=`Live prototype · ${S.company} · ${P.name}`;
+  document.getElementById('waBar').href=wa(`Hi Sahil, I saw the NightWatch AI ${P.name} prototype for ${S.company} (${S.city}). Please call me.`);
+}
+function go(k){CUR=k;STATE.fresh=null;document.getElementById('side').classList.remove('open');render();document.getElementById('wrapEl').scrollTop=0}
+function toggleSide(){document.getElementById('side').classList.toggle('open')}
+function screen(k){
+  const S=STATE;
+  if(k.startsWith("c")){const c=S.custom[+k.slice(1)];return `<div class="card" style="margin-bottom:16px;border-color:#14532d"><b>${ic(c.icon||"spark",16)} ${esc(c.title)}</b> ${badge(c.feas==="ready"?"Included":"Custom — built at setup",c.feas==="ready"?"green":"blue")}<div class="meta" style="margin-top:4px">${esc(c.summary||"")}</div></div>`+
+    (c.kpis&&c.kpis.length?`<div class="kpis">${c.kpis.slice(0,4).map((x,i)=>kpi(x.label,x.value,x.sub||"",c.icon||"chart",["#3b82f6","#22c55e","#f59e0b","#a855f7"][i])).join("")}</div>`:"")+
+    (c.rows&&c.rows.length?table(c.head||c.rows[0].map((_,i)=>"Col "+(i+1)),c.rows.slice(0,8).map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`)):"")}
+  const alerts=[...S.extraAlerts.map(a=>[a.tone||"red",a.text,"Just added by AI assistant"]),...S.alerts];
+  if(k==="home") return `<div class="kpis">${S.kpis.map(x=>kpi(...x)).join("")}</div><div class="cols"><div><h2 style="margin-top:0">Live cameras · AI watching</h2><div class="cams">${[...S.cams,...S.extraCams.map(n=>[n,ED==="hostel"?"hostel":ED==="warehouse"?"warehouse":"factory","50% 50%",[]])].map(camTile).join("")}</div></div>
+    <div><h2 style="margin-top:0">Alerts & activity</h2><div class="card">${feed(alerts.slice(0,7))}</div></div></div>`;
+  if(k==="org") return `<div class="kpis">${kpi("Sites",S.sites.length,"live","building","#3b82f6")}${kpi("All clear",Math.max(1,S.sites.length-1),"last night","shield","#22c55e")}${kpi("Need attention",S.sites.length>1?1:0,"see below","bell","#ef4444")}${kpi("Report at","8:00 AM","on WhatsApp","report","#a855f7")}</div>`+
+    table(["Site","Last night","Status"],S.sites.map((s,i)=>`<tr><td><b>${esc(s)}</b><div class="meta">${esc(S.city)}</div></td><td class="meta">${i===0?esc(alerts[0][1]):"All quiet · guard on post 98%"}</td><td>${i===0?badge("⚠ Needs attention","amber"):badge("All clear","green")}</td></tr>`))+
+    `<p class="meta" style="margin-top:12px">Head office sees every site. Admins see their group of sites. Each ${ED==="hostel"?"warden":"site manager"} sees only their own site — on desktop and phone.</p>`;
+  if(k==="reports"||k==="rep") return `<p class="meta" style="margin-top:0">Sent every morning at 8:00 AM on WhatsApp to you, ${ED==="hostel"?"wardens and admins":"managers and head office"}.</p><div class="rep"><div class="bub">${esc(S.report+(S.extraReport.length?"\n"+S.extraReport.join("\n"):""))}\n— Ahuja Infosystems NightWatch AI</div></div>`;
+  if(k==="team") return table(["Login","Role","Access"],[["head.office","Head office","All sites · assign admins & "+(ED==="hostel"?"wardens":"managers")],["admin.north","Admin","3 sites · summarised reports"],[ED==="hostel"?"warden."+S.city.toLowerCase().slice(0,6):"manager.1",ED==="hostel"?"Warden":"Site manager","Own site only · phone + desktop"],["guard.gate","Guard","Visitor & truck entry only"]].map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${badge(r[1],"blue")}</td><td class="meta">${esc(r[2])}</td></tr>`))+`<p class="meta">${ic("lock",13)} Passwords encrypted · ID documents encrypted · Aadhaar stored masked.</p>`;
+  if(k==="visitors") return `<div class="kpis">${kpi("Visitors","11","today","visitor","#3b82f6")}${kpi("Outside hours","1","flagged","bell","#f59e0b")}${kpi("Repeat","3","seen before","users","#a855f7")}${kpi("Details filled","9","by guard","report","#22c55e")}</div>`+
+    table(["Time","Visitor","Purpose","Status"],[["9:40 AM","Mr. Sharma","To meet: "+(ED==="hostel"?"Room 112 parent":"Accounts"),badge("visit #3","blue")],["11:05 AM","Courier – Delhivery","Delivery",badge("15 min","")],["2:20 PM","Unnamed visitor","Guard to fill",badge("photo saved","amber")],["7:55 PM","R. Gupta","Meeting",badge("outside hours","red")]].map(r=>`<tr><td>${r[0]}</td><td><b>${esc(r[1])}</b></td><td class="meta">${esc(r[2])}</td><td>${r[3]}</td></tr>`));
+  if(k==="hostel") return `<div class="kpis">${S.kpis.map(x=>kpi(...x)).join("")}</div>`+table(["Resident","Room","Last move","Status"],[["Arjun S.","204","IN 10:47 PM",badge("Late","red")],["Rahul V.","204","OUT 8:10 PM",badge("Not back","red")],["Karan M.","211","OUT 9:30 PM",badge("Not back","red")],["Vikram S.","207","IN 7:15 PM",badge("Inside","green")],["Aman K.","209","IN 6:02 PM",badge("Inside","green")]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="meta">${r[2]}</td><td>${r[3]}</td></tr>`));
+  if(k==="people") return table(["Resident","Room","Parent phone","ID documents"],[["Arjun Sharma","204","98xxxxxx04",badge("Aadhaar (masked)","green")+" "+badge("PAN","green")],["Rahul Verma","204","98xxxxxx11",badge("Aadhaar (masked)","green")],["Karan Mehta","211","98xxxxxx27",badge("Driving licence","green")],["Vikram Singh","207","98xxxxxx31",badge("Missing","amber")]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="meta">${r[2]}</td><td>${r[3]}</td></tr>`))+`<p class="meta">Upload your existing Excel / PDF register — the app reads it and adds everyone with photos. ID cards are read by OCR.</p>`;
+  if(k==="trucks") return `<div class="kpis">${S.kpis.map(x=>kpi(...x)).join("")}</div>`+table(["Truck","Gate in","Dock","AI moves","Loading slip","Status"],S.trucks.map(r=>`<tr><td><b style="letter-spacing:.5px">${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="meta">${esc(r[4])}</td><td>${badge(r[5],r[6])}</td></tr>`));
+  if(k==="docks") return `<div class="kpis">${["Dock 1","Dock 2","Dock 3","Dock 4"].map((d,i)=>kpi(d,["HR55AK7712","Free","DL1MC5678","UP14DT9081"][i],["Idle 25 min ⚠","Last: HR38AB1234","210 moves · 1h 05m","Not registered ⚠"][i],"box",["#f59e0b","#22c55e","#3b82f6","#ef4444"][i])).join("")}</div><div class="cams">${camTile(S.cams[1])}${camTile(S.cams[2])}</div>`;
+  if(k==="staff") return table(["Work zone","Employee","Working","Away","Notes"],S.staff.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${badge(r[2],r[5])}</td><td class="meta">${r[3]}</td><td class="meta">${r[4]}</td></tr>`))+`<p class="meta">AI learns each zone's normal work for 48 hours, then alerts when someone is idle or away longer than usual.</p>`;
+  if(k==="attendance") return table(["Employee","In","Last seen","Status"],[["Suresh","9:12 AM","6:31 PM",badge("On time","green")],["Ramesh K.","9:52 AM","6:40 PM",badge("Late 22 min","amber")],["Pooja","9:20 AM","6:05 PM",badge("On time","green")],["Anil","—","—",badge("Absent","red")]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="meta">${r[2]}</td><td>${r[3]}</td></tr>`));
+  if(k==="guards") return `<div class="kpis">${kpi("Guard on post","96%","10 PM – 6 AM","shield","#22c55e")}${kpi("Away > 10 min","1","2:10 AM · 22 min","bell","#ef4444")}${kpi("Patrol rounds","7 / 8","every 60 min","walk","#f59e0b")}${kpi("Checkpoints","2","A: back lane · B: store","camera","#3b82f6")}</div><div class="card">${feed([["green","Round 1 done 10:18 PM (A → B in 9 min)",""],["green","Round 4 done 1:20 AM",""],["red","Guard cabin empty 22 min at 2:10 AM","Call to supervisor"],["amber","Round missed 3:00–4:00 AM","Checkpoint B not passed"]])}</div>`;
+  return `<div class="card">Coming up…</div>`;
+}
+function view(v){document.getElementById('stage').classList.toggle('phone',v==="phone");document.getElementById('vDesk').classList.toggle('on',v!=="phone");document.getElementById('vPhone').classList.toggle('on',v==="phone");
+  document.getElementById('menuBtn').style.display=v==="phone"||innerWidth<980?"inline-flex":"none";}
+function start(){STATE=gen();CUR="home";HIST=[];NOTES=[];document.getElementById('landing').style.display="none";document.getElementById('proto').style.display="block";
+  view(innerWidth<980?"desk":"desk");render();document.getElementById('msgs').innerHTML="";
+  bot(`Hi ${INFO.name.split(" ")[0]} 👋 This is NightWatch AI set up for ${STATE.company}, ${STATE.city}.\n\nLook around — Overview, ${ED==="warehouse"?"Trucks & docks":ED==="hostel"?"In / out board":"Staff work zones"}, Morning report, and the Phone view (top right).\n\nNeed something specific for your ${ED==="hostel"?"hostel":ED==="warehouse"?"warehouse":"plant"}? Tell me — I'll check if it's possible and add it to your prototype right now.`);
+  chips(ED==="hostel"?["Message parents on late entry","Mess attendance by face","Girls' hostel — male entry alert","How is Aadhaar stored?"]:ED==="warehouse"?["Count exact boxes loaded","Connect weighbridge / Tally","Driver face + licence check","Forklift near people alert"]:["Helmet / safety vest check","Smoking alert","Machine running but no operator","Can it check work quality?"]);
+  window.scrollTo(0,0)}
+function backHome(){sendLead("left",`viewed ${CUR}`);document.getElementById('proto').style.display="none";document.getElementById('landing').style.display="block";history.replaceState(null,"",location.pathname)}
+(function(){const k=location.hash.slice(1);if(PRODUCTS[k])openForm(k)})();
+
+/* ======================= AI AGENT ======================= */
+const msgs=document.getElementById('msgs');
+function bot(t,feas){const d=document.createElement('div');d.className="m bot";d.textContent=t;if(feas&&feas!=="info"){const s=document.createElement('span');s.className="fz";s.innerHTML=badge({ready:"✓ Already in the app",custom:"✓ Possible — custom build at setup",no:"✕ Not possible / not reliable"}[feas]||feas,{ready:"green",custom:"blue",no:"red"}[feas]||"");d.appendChild(s)}msgs.appendChild(d);msgs.scrollTop=1e9}
+function me(t){const d=document.createElement('div');d.className="m me";d.textContent=t;msgs.appendChild(d);msgs.scrollTop=1e9}
+function sys(t){const d=document.createElement('div');d.className="m sys";d.textContent=t;msgs.appendChild(d);msgs.scrollTop=1e9}
+function chips(list){document.getElementById('chips').innerHTML=list.map(c=>`<button type="button">${esc(c)}</button>`).join("");document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>ask(b.textContent))}
+document.getElementById('ain').addEventListener('submit',ev=>{ev.preventDefault();const q=document.getElementById('q');const t=q.value.trim();if(t){q.value="";ask(t)}});
+document.getElementById('q').addEventListener('keydown',ev=>{if(ev.key==="Enter"&&!ev.shiftKey){ev.preventDefault();document.getElementById('ain').requestSubmit()}});
+let BRAIN=null, BUSY=false;
+async function brain(){if(BRAIN)return BRAIN;try{const r=await fetch(CFG.brainUrl);if(r.ok)BRAIN=await r.text()}catch(e){}return BRAIN||""}
+function context(){return `Visitor: ${INFO.name}, company "${STATE.company}", city ${STATE.city}, sites ${INFO.sites}, cameras ${INFO.cams}. Edition on screen: ${PRODUCTS[ED].name}. Menu now: ${[...STATE.nav.map(x=>navName(x[0],x[2])),...STATE.custom.map(c=>c.title)].join(", ")}.`}
+function parse(text){try{const s=text.indexOf("{"),e=text.lastIndexOf("}");return JSON.parse(text.slice(s,e+1))}catch(e){return {reply:text.replace(/[{}]/g,"").slice(0,800),feasibility:"info",actions:[]}}}
+async function ask(q){
+  if(BUSY)return;BUSY=true;me(q);HIST.push({role:"user",content:q});
+  const ty=document.createElement('div');ty.className="m bot";ty.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';msgs.appendChild(ty);msgs.scrollTop=1e9;
+  let out=null;
+  try{ out=await viaClaude(q) }catch(e){}
+  if(!out){ try{ out=await viaServer() }catch(e){} }
+  if(!out) out=localAgent(q);
+  ty.remove();
+  bot(out.reply||"Sorry, please try again.",out.feasibility);
+  HIST.push({role:"assistant",content:JSON.stringify(out)});
+  apply(out.actions||[]);BUSY=false;
+}
+async function viaClaude(){ // inside Claude (artifact preview): uses the viewer's Claude
+  if(!window.claude||!window.claude.use)return null;
+  const sample=await Promise.race([window.claude.use("sample"),new Promise(r=>setTimeout(()=>r(null),4000))]);if(!sample)return null;
+  const b=await brain();
+  const convo=[{role:"user",content:b+"\n\n## Context\n"+context()+"\n\nVisitor says: "+HIST[0].content}];
+  for(let i=1;i<HIST.length;i++)convo.push(i%2? {role:"assistant",content:HIST[i].content}:{role:"user",content:"Visitor says: "+HIST[i].content});
+  const r=await sample(convo,{modelTier:"default",cache:false});return parse(r.text)}
+async function viaServer(){ // on the website: Ahuja's own API (Apps Script + Gemini)
+  const j=await Promise.race([api({action:"nw_ask",context:context(),history:HIST.slice(-12)}),new Promise(r=>setTimeout(()=>r(null),25000))]);
+  if(!j||!j.ok||!j.text)return null;return parse(j.text)}
+function localAgent(q){ // offline fallback: simple rules
+  const s=q.toLowerCase(), C=STATE.company;
+  const R=(reply,feas,acts)=>({reply,feasibility:feas,actions:[...(acts||[]),{type:"lead_note",text:q}]});
+  if(/price|cost|rate|kitna|charges|subscription/.test(s))return R("Pricing depends on cameras and sites. Sahil from Ahuja Infosystems will share it on call — tap 'Talk to Sahil' on top.","info");
+  if(/helmet|vest|ppe|safety/.test(s))return R("Yes — helmet and safety-vest checks are a custom add-on. We train it on your site's cameras during setup. I've added a Safety (PPE) screen to your prototype.","custom",[{type:"add_module",title:"Safety (PPE)",icon:"helmet",summary:"Helmet & vest checks on shop-floor cameras",kpis:[{label:"Checks today",value:"1,240"},{label:"Without helmet",value:"7"},{label:"Without vest",value:"3"}],head:["Time","Camera","Issue"],rows:[["10:12 AM","Line 1","No helmet"],["11:40 AM","Store","No vest"]]},{type:"add_alert",text:"No helmet: Line 1 at 10:12 AM — photo sent to supervisor",tone:"amber"}]);
+  if(/smok|cigar|bidi/.test(s))return R("Smoking detection is possible as a custom add-on (works best on close cameras, daylight). Added an alert example.","custom",[{type:"add_alert",text:"Possible smoking near Store gate at 3:22 PM — please check",tone:"amber"}]);
+  if(/parent|guardian|mummy|papa/.test(s))return R("Yes — on a late entry or not-back-at-curfew, the parent can get an automatic WhatsApp. It's a setup option (custom template). Added to your report.","custom",[{type:"add_report_line",text:"📲 Parents informed: 2 (late entry / not back)"},{type:"add_alert",text:"WhatsApp sent to parent of Karan M.: not back by 10 PM curfew",tone:"blue"}]);
+  if(/box|carton|sack|bag|count/.test(s)&&ED==="warehouse")return R("Today the app counts loading moves (each worker trip into the truck) and compares with your loading slip. Exact carton/sack counting needs a top-view camera and a model trained on your product — possible as custom work.","custom",[{type:"add_module",title:"Carton counter",icon:"box",summary:"Top-view camera at dock door · per-truck carton count",kpis:[{label:"Cartons today",value:"3,912"},{label:"Mismatch vs slip",value:"2 trucks"}],head:["Truck","Slip","AI count","Diff"],rows:[["HR38AB1234","120","120","0"],["DL1MC5678","180","176","-4"]]}]);
+  if(/weigh|tally|erp|sap|invoice/.test(s))return R("Yes, we can connect a weighbridge, Tally or ERP through their export/API so each truck trip shows weight and invoice next to the camera record. Custom integration at setup.","custom",[{type:"add_module",title:"Weighbridge",icon:"truck",summary:"Gross / tare / net per truck trip",head:["Truck","Gross","Tare","Net"],rows:[["HR38AB1234","18.4 t","7.2 t","11.2 t"]]}]);
+  if(/quality|emotion|mood|toilet|washroom|bathroom|audio|voice record/.test(s))return R("That's not something we do: cameras can't judge work quality or emotions reliably, and toilets/changing rooms and audio recording are off-limits by law. We can track presence, activity and safety instead.","no");
+  if(/aadhaar|aadhar|id card|privacy|data/.test(s))return R("IDs are read by OCR and stored encrypted. Aadhaar is saved masked (first 8 digits and QR hidden), as UIDAI requires. Data stays on your site's AI box or our secured server — your choice.","ready");
+  return R(`Good question. I've noted it for Sahil — he'll confirm exactly how it would work for ${C}. Tap 'Talk to Sahil' to discuss now.`,"info");
+}
+function apply(actions){
+  let changed=false;
+  for(const a of actions.slice(0,4)){
+    if(a.type==="add_module"&&a.title){STATE.custom.push({title:String(a.title).slice(0,28),icon:I[a.icon]?a.icon:"spark",summary:a.summary,kpis:(a.kpis||[]).slice(0,4),rows:(a.rows||[]).slice(0,8),head:a.head,feas:"custom"});STATE.fresh="c"+(STATE.custom.length-1);sys("✓ Added to your app: "+a.title);changed=true}
+    else if(a.type==="add_alert"&&a.text){STATE.extraAlerts.unshift({text:a.text,tone:a.tone});sys("✓ New alert type added");changed=true}
+    else if(a.type==="add_camera"&&a.name){STATE.extraCams.push(a.name);changed=true}
+    else if(a.type==="add_report_line"&&a.text){STATE.extraReport.push(a.text);sys("✓ Added to morning report");changed=true}
+    else if(a.type==="rename"&&a.from&&a.to){STATE.renames[a.from]=a.to;changed=true}
+    else if(a.type==="lead_note"&&a.text){NOTES.push(a.text)}
+  }
+  if(changed)render();
+  if(NOTES.length)sendLead("chat");
+}
+</script>
+</body>
+</html>

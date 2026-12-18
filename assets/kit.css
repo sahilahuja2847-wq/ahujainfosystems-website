@@ -1,0 +1,69 @@
+/* v4.2 additions: AI apps, attendance app, marketing kits */
+.kgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){.kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.kgrid{grid-template-columns:1fr}}
+.kapp,.kbox,.kprice,.kprob,.kcopy,.kqr,.kphone,.feat>div,.steps li{background:var(--s1);border:1px solid var(--bd)}
+.kic{display:inline-flex;width:46px;height:46px;border-radius:14px;align-items:center;justify-content:center;background:var(--holo2);color:var(--cy)}
+.kic.big{width:56px;height:56px}
+.kpr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid var(--bd);font-weight:700}
+.kpr small{font-weight:500;color:var(--muted);font-size:12.5px}
+.kbadge,.kbk{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;padding:3px 8px;border-radius:6px;background:#C2410C;color:#fff}
+.kbk{background:var(--holo2);color:var(--cy)}
+.kfree{color:var(--ok);font-size:13px}
+.k2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.k1{grid-template-columns:1fr}
+.kbox{border-radius:22px;padding:22px}
+.kform{display:grid;gap:14px}
+.kform label{display:grid;gap:6px;font-weight:600;font-size:14.5px}
+.kform input,.kform select{font:16px Inter,sans-serif;min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--bd2);background:#0A1120;color:var(--ink);width:100%}
+.kform input:focus,.kform select:focus{outline:2px solid var(--cy);outline-offset:1px}
+.kform .bad{border-color:#FF6B4A}
+.kmut{color:var(--muted);font-size:13.5px;margin:6px 0 0}
+.kdone:not(:empty){background:rgba(52,211,153,.1);border:1px solid var(--ok);border-radius:12px;padding:12px;margin:0}
+.kprice{border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px;max-width:380px;justify-self:end;width:100%}
+.kamt{font:700 38px "Space Grotesk",Inter,sans-serif;color:#FFD23F}.kamt small{font-size:15px;color:var(--muted);font-weight:500}
+.klist{margin:0;padding-left:20px}.klist li{margin:7px 0;color:#C9D0DF}
+.klist.ok li::marker{content:"✓  ";color:var(--ok)}
+.kprob{border-left:3px solid #FF9900!important}
+.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.k3c{grid-template-columns:repeat(3,minmax(0,1fr))}.k3c .pkg{padding:22px;gap:8px}.k3c .pkg h3{font-size:19px}
+.kphone{border-radius:34px;padding:16px 14px 18px;max-width:340px;justify-self:center;width:100%;border:8px solid #111827!important;box-shadow:0 30px 70px -20px rgba(0,240,255,.25)}
+.kpt{display:flex;gap:10px;align-items:center;padding:4px 4px 12px;border-bottom:1px solid var(--bd);margin-bottom:10px}
+.kpt small{display:block;color:var(--ok);font-size:12.5px}
+.kav{width:36px;height:36px;border-radius:50%;background:#0369A1;display:grid;place-items:center;font-weight:800}
+.km{max-width:86%;padding:9px 12px;border-radius:14px;font-size:14px;margin:8px 0;opacity:0;animation:kin .4s cubic-bezier(.16,1,.3,1) forwards}
+.km.c{background:#1F2A3D}.km.a{background:#0369A1;margin-left:auto}
+.km.s{max-width:100%;text-align:center;border:1px dashed var(--cy);color:var(--cy);font-size:12.5px}
+.km:nth-of-type(2){animation-delay:.6s}.km:nth-of-type(3){animation-delay:1.2s}.km:nth-of-type(4){animation-delay:1.8s}.km:nth-of-type(5){animation-delay:2.4s}
+@keyframes kin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kmeter{border-radius:16px;padding:16px;background:linear-gradient(135deg,rgba(0,240,255,.14),rgba(59,130,246,.12));border:1px solid var(--bd2);margin:6px 0 10px}
+.kmeter span{display:block;font-size:12.5px;color:var(--muted)}.kmeter b{font:700 34px "Space Grotesk",monospace;letter-spacing:1px}
+.krow{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid var(--bd);font-size:14px}.krow span{color:var(--muted)}
+.kcopy{border-radius:18px;padding:14px 16px;margin:0 0 14px}
+.kch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.kcopy pre{white-space:pre-wrap;font:14.5px/1.6 Inter,sans-serif;color:#D6DCEA;margin:0}
+.kbtn{font:700 13px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--cy);background:transparent;color:var(--cy);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.kbtn:hover{background:var(--holo2)}.kbtn.done{border-color:var(--ok);color:var(--ok)}
+.kcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
+.kh3{margin:26px 0 10px}
+.kqr{border-radius:22px;padding:22px;text-align:center;justify-self:end;max-width:280px;width:100%}
+.kqr img{background:#fff;border-radius:12px;padding:8px;width:200px;height:200px}
+.ktable{overflow-x:auto;margin-bottom:14px}.ktable table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+.ktable th,.ktable td{text-align:left;padding:10px;border-bottom:1px solid var(--bd);vertical-align:top}.ktable th{color:var(--cy);font-size:12.5px;letter-spacing:.5px}
+.ktable td:last-child{white-space:pre-line;font-weight:700}
+.kpost{aspect-ratio:1;max-width:360px;border-radius:20px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(400px 300px at 100% 0,rgba(0,240,255,.25),transparent 60%),#0F172A;border:1px solid var(--bd2)}
+.kpost h3{font:700 30px/1.15 "Space Grotesk",Inter,sans-serif;margin:10px 0}.kpost p{color:#CBD5E1;margin:0}
+.kpost-b{display:flex;flex-direction:column;gap:4px}.kpost-b b{display:inline-block;align-self:flex-start;background:#F59E0B;color:#0F172A;padding:6px 12px;border-radius:10px;font-size:18px}.kpost-b span{font-size:13px;color:#CBD5E1}
+.flyer{background:#F8FAFC;color:#0F172A;border-radius:6px;padding:34px;aspect-ratio:210/297;display:flex;flex-direction:column;font-family:Inter,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.fl-top{display:flex;align-items:center;gap:10px;border-bottom:3px solid #0369A1;padding-bottom:12px}.fl-top b{font:700 18px "Space Grotesk",Inter}.fl-top span{margin-left:auto;color:#475569;font-size:12px}
+.flyer h2{font:700 30px/1.15 "Space Grotesk",Inter;margin:22px 0 8px;color:#0F172A}
+.fl-sub{color:#475569;margin:0 0 14px}
+.flyer ul{padding-left:20px;margin:0;flex:1}.flyer li{margin:9px 0;font-size:15px}
+.fl-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;border-top:1px solid #CBD5E1;padding-top:14px}
+.fl-price{display:inline-block;background:#F59E0B;color:#0F172A;font-weight:800;padding:8px 12px;border-radius:8px;margin-bottom:8px}
+.fl-bot p{margin:0;font-size:13px;color:#334155}.fl-bot img{width:110px;height:110px}
+@media(max-width:860px){.k2,.k3,.k3c{grid-template-columns:1fr}.kprice,.kqr{justify-self:stretch;max-width:none}}
+@media(prefers-reduced-motion:reduce){.km{animation:none;opacity:1}}
+@media print{body *{visibility:hidden}.flyer,.flyer *{visibility:visible}.flyer{position:fixed;inset:0;box-shadow:none;border-radius:0;aspect-ratio:auto;padding:16mm}@page{size:A4;margin:0}}
+.feat:has(>.kprob){grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:860px){.feat:has(>.kprob){grid-template-columns:1fr}}
+.flyer h2::after{display:none!important}.flyer li{font-size:17px;margin:12px 0}
+.kapp{text-align:left!important;align-items:flex-start!important}.kapp p{display:block!important}.kapp .kpr{width:100%}

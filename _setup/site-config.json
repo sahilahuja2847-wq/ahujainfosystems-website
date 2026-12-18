@@ -1,0 +1,17 @@
+{
+  "_help": "Website settings read live by ahujainfosystems.com (cached ~30 min). Claude edits this file from chat. adsense.client = your ca-pub-... id (ads show only on blog pages). Leave fields empty to keep built-in content.",
+  "topbar": {
+    "text": "🎁 FREE 5MP camera above ₹50,000 · FLAT 6% OFF",
+    "link": "/quote-tool/",
+    "label": "Get instant price →"
+  },
+  "notice": "",
+  "banners": [],
+  "deals": [],
+  "prices": {},
+  "hide": [],
+  "adsense": {
+    "client": "",
+    "slot": ""
+  }
+}

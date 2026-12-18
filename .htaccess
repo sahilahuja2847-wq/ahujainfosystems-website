@@ -1,0 +1,34 @@
+# Ahuja Infosystems static site (Hostinger / Apache)
+ErrorDocument 404 /404.html
+DirectoryIndex index.html index.php
+Options -Indexes
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+# old WordPress pages -> new pages
+RewriteRule ^about-us/?$ /about/ [L,R=301]
+RewriteRule ^contact-us/?$ /contact/ [L,R=301]
+RewriteRule ^services/?$ /cctv-cameras/ [L,R=301]
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml text/plain
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/css "access plus 7 days"
+ExpiresByType image/png "access plus 30 days"
+ExpiresByType image/jpeg "access plus 30 days"
+ExpiresByType image/svg+xml "access plus 30 days"
+ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# v4.2: keep repo files private (GitHub deploy)
+<FilesMatch "^(README.*|DEPLOY.*|\.gitignore)$">
+Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+RewriteRule ^\.(git|github)(/|$) - [F,L]
+</IfModule>
