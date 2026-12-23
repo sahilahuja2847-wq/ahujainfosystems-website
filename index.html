@@ -2046,6 +2046,7 @@ function renderView(fresh){
     return head + body + (p.cat === "gift" ? "" : sub);
   }).join("") + (quote.discount ? (ADMIN ? '<tr class="subt"><td colspan="3">Discount (' + quote.discPct + '% on products)</td><td class="n">− ' + rsUI(quote.discount) + "</td></tr>"
       : '<tr class="subt saveRow"><td colspan="3">🎉 You save with the ' + quote.discPct + '% limited-time deal (already applied above)</td><td class="n">' + rsUI(quote.discount) + "</td></tr>") : "");
+  quote.rows.forEach(r => picIm(r.item));   // load the pictures now, so they are ready for the PDF
   renderOffer();
   const left = CAT_ORDER.filter(c => c !== "other" && !parts.some(p => p.cat === c));
   $("#addonBox").classList.toggle("hidden", !left.length);
@@ -2241,6 +2242,8 @@ function wmCanvas(x, W, H){
     document.documentElement.style.setProperty("--wm", 'url("data:image/svg+xml;utf8,' + encodeURIComponent(svg) + '")');
   } catch(e){}
 })();
+const PIC_IM = {};
+function picIm(name){ const k = picKey(name); if (!k || !PIC[k]) return null; if (!PIC_IM[k]){ PIC_IM[k] = new Image(); PIC_IM[k].src = PIC[k]; } const i = PIC_IM[k]; return i.complete && i.naturalWidth ? i : null; }
 function makeImage(jpeg){
   const W = 1080, P = 56, font = "Inter, Arial, sans-serif";
   const c = document.createElement("canvas"), x = c.getContext("2d");
@@ -2252,13 +2255,13 @@ function makeImage(jpeg){
   const rowsL = [];
   quote.parts.forEach((p, pi) => {
     rowsL.push({ g: (pi+1) + ". " + CAT_LABEL[p.cat].toUpperCase(), sub: wrap(partLines(p), W - P*2 - 40, "22px " + font) });
-    p.rows.forEach(r => rowsL.push({ r, name: wrap(r.item, itemW, nameF + font), desc: r.desc ? wrap(r.desc, itemW, "24px " + font) : [] }));
+    p.rows.forEach(r => rowsL.push({ r, im: picIm(r.item), name: wrap(r.item, itemW - (picIm(r.item) ? 74 : 0), nameF + font), desc: r.desc ? wrap(r.desc, itemW - (picIm(r.item) ? 74 : 0), "24px " + font) : [] }));
     const pt = dm ? p.rows.reduce((t,r) => t + (fin(r) == null ? 0 : fin(r) * r.qty), 0) : p.total;
     if (p.cat !== "gift") rowsL.push({ s: CAT_LABEL[p.cat] + " subtotal", v: pt === 0 && p.onReq ? "On request" : rsUI(pt) + (p.onReq ? "*" : "") });
   });
   if (quote.discount) rowsL.push(dm ? { s: ADMIN ? "You save (" + quote.discPct + "% off products, installation excluded)" : "You save (limited-time deal: flat " + quote.discPct + "% off)", v: rsUI(quote.discount), save: true }
                                     : { s: "Discount (" + quote.discPct + "% on products)", v: "− " + rsUI(quote.discount) });
-  const hOf = o => o.g ? 64 + o.sub.length*30 : o.s ? 64 : 26 + o.name.length*38 + o.desc.length*32;
+  const hOf = o => o.g ? 64 + o.sub.length*30 : o.s ? 64 : Math.max(26 + o.name.length*38 + o.desc.length*32, o.im ? 86 : 0);
   let H = 330 + 70;
   rowsL.forEach(o => { H += hOf(o); });
   H += 150 + (quote.onReq ? 50 : 0) + 230 + (ADMIN ? 40 : 0);
@@ -2296,9 +2299,10 @@ function makeImage(jpeg){
       x.textAlign = "right"; x.font = "800 30px " + font; x.fillText(o.v, W-P-18, y+42); x.textAlign = "left";
       y += h; return; }
     if (zebra++ % 2) { x.fillStyle = "#F7F9FC"; x.fillRect(P, y, W-P*2, h); }
-    let yy = y + 44;
-    x.fillStyle = "#14181F"; x.font = nameF + font; o.name.forEach(t => { x.fillText(t, P+18, yy - 6); yy += 38; });
-    x.fillStyle = "#5B6472"; x.font = "24px " + font; o.desc.forEach(t => { x.fillText(t, P+18, yy - 10); yy += 32; });
+    let yy = y + 44; const tx = P + 18 + (o.im ? 74 : 0);
+    if (o.im){ x.fillStyle = "#FFFFFF"; x.fillRect(P+14, y+12, 64, 64); const s = Math.min(60 / o.im.naturalWidth, 60 / o.im.naturalHeight), iw = o.im.naturalWidth*s, ih = o.im.naturalHeight*s; x.drawImage(o.im, P+16+(60-iw)/2, y+14+(60-ih)/2, iw, ih); }
+    x.fillStyle = "#14181F"; x.font = nameF + font; o.name.forEach(t => { x.fillText(t, tx, yy - 6); yy += 38; });
+    x.fillStyle = "#5B6472"; x.font = "24px " + font; o.desc.forEach(t => { x.fillText(t, tx, yy - 10); yy += 32; });
     x.textAlign = "right"; x.fillStyle = "#14181F";
     if (dm){
       const f = fin(o.r);
